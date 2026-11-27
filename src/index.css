@@ -1,5 +1,5 @@
-@import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss" source("../src");
+@source "../index.html";
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
@@ -8,35 +8,35 @@
 }
 
 :root {
-  /* LIGHT MODE (DEFAULT) - Clean Apple-grade Luminous Canvas */
-  --theme-canvas-bg: #FFFFFF;
-  --theme-surface-bg: rgba(255, 255, 255, 0.95);
-  --theme-text-primary: #111827;
-  --theme-text-secondary: #4B5563;
-  --theme-text-muted: #9CA3AF;
-  
-  --theme-border: rgba(0, 0, 0, 0.08);
-  --theme-card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.06);
-  --theme-card-shadow-hover: 0 16px 35px -10px rgba(0, 0, 0, 0.1);
-  
-  --bg-gradient: radial-gradient(circle at 15% 50%, rgba(82, 104, 255, 0.03), transparent 25%),
-                 radial-gradient(circle at 85% 30%, rgba(59, 130, 246, 0.03), transparent 25%);
+  /* LIGHT MODE (DEFAULT) - Cool Ice Alabaster & Velvety Dusk Navy (Zero Black) */
+  --theme-canvas-bg: #F6F8FC;
+  --theme-surface-bg: rgba(255, 255, 255, 0.96);
+  --theme-text-primary: #2D325A;
+  --theme-text-secondary: #4F5783;
+  --theme-text-muted: #747EA8;
+
+  --theme-border: rgba(45, 50, 90, 0.1);
+  --theme-card-shadow: 0 10px 30px -10px rgba(45, 50, 90, 0.08);
+  --theme-card-shadow-hover: 0 16px 35px -10px rgba(45, 50, 90, 0.14);
+
+  --bg-gradient: radial-gradient(circle at 15% 50%, rgba(82, 104, 255, 0.06), transparent 28%),
+                 radial-gradient(circle at 85% 30%, rgba(99, 102, 241, 0.05), transparent 28%);
 }
 
 html.dark, :root.dark {
-  /* DARK MODE - Deep Midnight Blue */
-  --theme-canvas-bg: #0B0F19;
-  --theme-surface-bg: #13182B;
-  --theme-text-primary: #FFFFFF;
-  --theme-text-secondary: #94A3B8;
-  --theme-text-muted: #64748B;
-  
-  --theme-border: rgba(255, 255, 255, 0.08);
-  --theme-card-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
-  --theme-card-shadow-hover: 0 16px 45px -10px rgba(0, 0, 0, 0.7);
-  
-  --bg-gradient: radial-gradient(circle at 15% 50%, rgba(82, 104, 255, 0.08), transparent 25%),
-                 radial-gradient(circle at 85% 30%, rgba(99, 102, 241, 0.06), transparent 25%);
+  /* DARK MODE - Rich Royal Midnight Indigo (Zero Black / Zero Charcoal) */
+  --theme-canvas-bg: #121735;
+  --theme-surface-bg: #1B224B;
+  --theme-text-primary: #F0F4FF;
+  --theme-text-secondary: #B3C0EB;
+  --theme-text-muted: #8A99CF;
+
+  --theme-border: rgba(140, 165, 255, 0.16);
+  --theme-card-shadow: 0 10px 40px -10px rgba(18, 23, 53, 0.65);
+  --theme-card-shadow-hover: 0 16px 45px -10px rgba(18, 23, 53, 0.85);
+
+  --bg-gradient: radial-gradient(circle at 15% 50%, rgba(82, 104, 255, 0.14), transparent 32%),
+                 radial-gradient(circle at 85% 30%, rgba(99, 102, 241, 0.12), transparent 30%);
 }
 
 html, body, #root {
@@ -59,21 +59,53 @@ body {
   text-shadow: -1.2px 0px 0px rgba(0, 229, 255, 0.75), 1.2px 0px 0px rgba(255, 46, 147, 0.65);
 }
 
-/* Apple-style Custom Scrollbar */
-::-webkit-scrollbar {
+@keyframes kycFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes kycFadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: kycFadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-in.fade-in {
+  animation: kycFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Indigo-tinted Custom Scrollbar */
+::-webkit-scrollbar,
+.custom-scrollbar::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
-::-webkit-scrollbar-track {
+::-webkit-scrollbar-track,
+.custom-scrollbar::-webkit-scrollbar-track {
   background: transparent;
 }
 
-::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.3);
+::-webkit-scrollbar-thumb,
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(82, 104, 255, 0.28);
   border-radius: 9999px;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.5);
+::-webkit-scrollbar-thumb:hover,
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(82, 104, 255, 0.5);
 }

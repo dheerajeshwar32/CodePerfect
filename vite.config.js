@@ -15,10 +15,11 @@ const apiMiddleware = () => {
       server.middlewares.use(async (req, res, next) => {
         if (req.url.startsWith('/api/')) {
           try {
-            const routeName = req.url.split('?')[0].replace('/api/', '');
+            const rawRoute = req.url.split('?')[0].replace('/api/', '');
+            const routeName = path.basename(rawRoute, '.js');
             
             // Allow bypassing API middleware for static assets that might be in /api/
-            if (routeName === 'jobsData.js' || routeName === 'jobs.js') {
+            if (rawRoute === 'jobsData.js' || rawRoute === 'jobs.js') {
               return next();
             }
 
@@ -34,11 +35,12 @@ const apiMiddleware = () => {
             let body = '';
             req.on('data', chunk => { body += chunk.toString(); });
             req.on('end', async () => {
+              req.body = {};
               if (body) {
                 try {
                   req.body = JSON.parse(body);
                 } catch {
-                  req.body = body;
+                  req.body = {};
                 }
               }
               
