@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { extractTextFromPDF } from '../pdfParser.js';
 import { buildProfileFromText } from '../matcher.js';
-import { FileText, Keyboard, AlertCircle } from 'lucide-react';
+import { FileText, Keyboard, AlertCircle, Sparkles, ArrowRight } from 'lucide-react';
 
 function GithubIcon({ className = 'w-4 h-4' }) {
   return (
@@ -11,6 +11,13 @@ function GithubIcon({ className = 'w-4 h-4' }) {
     </svg>
   );
 }
+
+const ROLE_PRESETS = [
+  { label: 'Frontend Architect', skills: 'React, TypeScript, Next.js, Tailwind CSS, GraphQL, UI/UX' },
+  { label: 'AI / ML Engineer', skills: 'Python, PyTorch, Transformers, LLMs, CUDA, Distributed Training' },
+  { label: 'Cloud & DevOps', skills: 'Kubernetes, Docker, AWS, Terraform, CI/CD, Go' },
+  { label: 'Systems / C++', skills: 'C++, Rust, Distributed Systems, Linux, PostgreSQL, Microservices' },
+];
 
 function sanitizeGithubUsername(raw) {
   return raw
@@ -68,7 +75,7 @@ export default function ProfileInput({ onNext, isModelReady, catalogSkills = [] 
           }
         }
       } catch {
-        // Offline or server unavailable — fall back cleanly to local extraction below
+        // Offline or server unavailable — fall back cleanly to local extraction
       }
 
       if (resolvedProfile) {
@@ -154,6 +161,14 @@ export default function ProfileInput({ onNext, isModelReady, catalogSkills = [] 
     if (fileInput) fileInput.value = '';
   };
 
+  const handleApplyPreset = (preset) => {
+    setActiveTab('manual');
+    setUploadedFileName('');
+    setParsedProfile(null);
+    setInputError('');
+    setSkills(preset.skills);
+  };
+
   const handleSubmit = () => {
     if (!skills.trim() || isExtracting || !isModelReady) return;
     let finalProfile = parsedProfile;
@@ -170,34 +185,53 @@ export default function ProfileInput({ onNext, isModelReady, catalogSkills = [] 
   };
 
   return (
-    <div className="relative flex-grow w-full flex items-center justify-center py-4 sm:py-10 overflow-visible z-10 animate-fade-in-up">
-      <div className="relative z-10 bg-white dark:bg-[#1B224B] rounded-3xl border border-[#DCE6FA] dark:border-[#2C3770] shadow-[0_10px_35px_-10px_rgba(45,50,90,0.08)] dark:shadow-[0_12px_40px_-10px_rgba(18,23,53,0.6)] w-full max-w-3xl p-6 sm:p-12">
+    <div className="relative flex-grow w-full flex flex-col items-center justify-center py-4 sm:py-8 overflow-visible animate-fade-in-up">
+      {/* Workflow Progress Stepper */}
+      <ol className="flex items-center gap-2 sm:gap-3 mb-6 text-[10px] sm:text-xs font-bold uppercase tracking-widest">
+        <li className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EEF2FF] dark:bg-[#242D61] text-[#5268FF] dark:text-[#9DB0FF] border border-[#C7D4FF] dark:border-[#3D4B94]">
+          <span className="w-4 h-4 rounded-full bg-[#5268FF] text-white flex items-center justify-center text-[9px]">1</span>
+          <span>Profile Source</span>
+        </li>
+        <span className="text-[#8A99CF] dark:text-[#5A628A]" aria-hidden="true">/</span>
+        <li className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[#5A628A] dark:text-[#8A99CF]">
+          <span className="w-4 h-4 rounded-full bg-[#DCE6FA] dark:bg-[#242D61] text-[#4F5783] dark:text-[#B3C0EB] flex items-center justify-center text-[9px]">2</span>
+          <span className="hidden sm:inline">Vector Match</span>
+          <span className="sm:hidden">Match</span>
+        </li>
+        <span className="text-[#8A99CF] dark:text-[#5A628A]" aria-hidden="true">/</span>
+        <li className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[#5A628A] dark:text-[#8A99CF]">
+          <span className="w-4 h-4 rounded-full bg-[#DCE6FA] dark:bg-[#242D61] text-[#4F5783] dark:text-[#B3C0EB] flex items-center justify-center text-[9px]">3</span>
+          <span>Insights</span>
+        </li>
+      </ol>
+
+      <div className="kyc-card rounded-3xl border border-[#DCE6FA] dark:border-[#2C3770] w-full max-w-3xl p-6 sm:p-11">
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center px-4 py-1.5 mb-5 rounded-full bg-[#EEF2FF] dark:bg-[#242D61] border border-[#C7D4FF] dark:border-[#3D4B94] text-[#5268FF] dark:text-[#9DB0FF]">
             <span className="relative flex h-2 w-2 mr-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#5268FF] opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-[#5268FF]"></span>
             </span>
-            <span className="text-[10px] font-bold tracking-widest uppercase">Private On-Device Profiler</span>
+            <span className="text-[10px] font-bold tracking-widest uppercase">100% Private On-Device Profiler</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#2D325A] dark:text-[#F0F4FF] tracking-tight mb-3">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#2D325A] dark:text-[#F0F4FF] tracking-tight mb-3">
             Verify Your Skills
-          </h2>
+          </h1>
           <p className="text-[#4F5783] dark:text-[#B3C0EB] font-normal text-base sm:text-lg max-w-lg mx-auto leading-relaxed">
-            Provide your skills or resume to match with top-tier engineering roles.
+            Upload a resume, scan your GitHub, or pick a quick-try stack to unlock personalized career telemetry.
           </p>
         </div>
 
         {/* Source Tabs */}
         {!uploadedFileName && !isExtracting && (
-          <div className="grid grid-cols-3 bg-[#F3F6FD] dark:bg-[#141A3B] p-1.5 rounded-2xl border border-[#DCE6FA] dark:border-[#2C3770] mb-7 gap-1">
+          <div className="grid grid-cols-3 bg-[#EEF2FF]/70 dark:bg-[#141A3B] p-1.5 rounded-2xl border border-[#DCE6FA] dark:border-[#2C3770] mb-6 gap-1">
             <button
               type="button"
               onClick={() => {
                 setActiveTab('pdf');
                 setInputError('');
               }}
-              className={`flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-2 text-xs sm:text-sm rounded-xl transition-colors cursor-pointer whitespace-nowrap min-h-[40px] ${
+              className={`flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-2 text-xs sm:text-sm rounded-xl transition-all cursor-pointer whitespace-nowrap min-h-[40px] ${
                 activeTab === 'pdf'
                   ? 'bg-white dark:bg-[#242D61] text-[#2D325A] dark:text-[#F0F4FF] font-semibold shadow-xs border border-[#DCE6FA] dark:border-[#3D4B94]'
                   : 'text-[#5A628A] dark:text-[#B3C0EB] hover:text-[#2D325A] dark:hover:text-white font-medium'
@@ -212,7 +246,7 @@ export default function ProfileInput({ onNext, isModelReady, catalogSkills = [] 
                 setActiveTab('github');
                 setInputError('');
               }}
-              className={`flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-2 text-xs sm:text-sm rounded-xl transition-colors cursor-pointer whitespace-nowrap min-h-[40px] ${
+              className={`flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-2 text-xs sm:text-sm rounded-xl transition-all cursor-pointer whitespace-nowrap min-h-[40px] ${
                 activeTab === 'github'
                   ? 'bg-white dark:bg-[#242D61] text-[#2D325A] dark:text-[#F0F4FF] font-semibold shadow-xs border border-[#DCE6FA] dark:border-[#3D4B94]'
                   : 'text-[#5A628A] dark:text-[#B3C0EB] hover:text-[#2D325A] dark:hover:text-white font-medium'
@@ -227,7 +261,7 @@ export default function ProfileInput({ onNext, isModelReady, catalogSkills = [] 
                 setActiveTab('manual');
                 setInputError('');
               }}
-              className={`flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-2 text-xs sm:text-sm rounded-xl transition-colors cursor-pointer whitespace-nowrap min-h-[40px] ${
+              className={`flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-2 text-xs sm:text-sm rounded-xl transition-all cursor-pointer whitespace-nowrap min-h-[40px] ${
                 activeTab === 'manual'
                   ? 'bg-white dark:bg-[#242D61] text-[#2D325A] dark:text-[#F0F4FF] font-semibold shadow-xs border border-[#DCE6FA] dark:border-[#3D4B94]'
                   : 'text-[#5A628A] dark:text-[#B3C0EB] hover:text-[#2D325A] dark:hover:text-white font-medium'
@@ -247,7 +281,7 @@ export default function ProfileInput({ onNext, isModelReady, catalogSkills = [] 
         )}
 
         {isExtracting ? (
-          <div className="mb-8 flex flex-col items-center justify-center w-full min-h-48 p-6 border border-dashed border-[#C7D4FF] dark:border-[#3D4B94] rounded-3xl bg-[#F4F7FF] dark:bg-[#141A3B]">
+          <div className="mb-7 flex flex-col items-center justify-center w-full min-h-48 p-6 border border-dashed border-[#C7D4FF] dark:border-[#3D4B94] rounded-3xl bg-[#F4F7FF] dark:bg-[#141A3B]">
             <div className="w-11 h-11 border-2 border-[#DCE6FA] dark:border-[#3D4B94] border-t-[#5268FF] rounded-full animate-spin mb-4"></div>
             <span className="text-[#2D325A] dark:text-[#F0F4FF] font-semibold tracking-wide text-center">
               {activeTab === 'github' ? 'Scanning Public Repositories...' : 'Extracting Resume Profile...'}
@@ -257,7 +291,7 @@ export default function ProfileInput({ onNext, isModelReady, catalogSkills = [] 
             </span>
           </div>
         ) : uploadedFileName ? (
-          <div className="mb-8 space-y-4">
+          <div className="mb-7 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-emerald-500/30 rounded-3xl p-5 sm:p-6 bg-emerald-50/75 dark:bg-emerald-950/30">
               <div className="flex items-center gap-4 min-w-0">
                 <div className="w-12 h-12 shrink-0 flex items-center justify-center bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 rounded-xl border border-emerald-500/30">
@@ -305,16 +339,19 @@ export default function ProfileInput({ onNext, isModelReady, catalogSkills = [] 
             </div>
           </div>
         ) : (
-          <div className="mb-8 relative">
+          <div className="mb-6 relative">
             {activeTab === 'pdf' && (
-              <div className="group relative flex flex-col items-center justify-center w-full h-48 border-2 border-dashed border-[#C7D4FF] dark:border-[#3D4B94] hover:border-[#5268FF] rounded-2xl transition-colors cursor-pointer overflow-hidden bg-[radial-gradient(circle_at_50%_45%,#EBF0FF_0%,#F6F8FC_55%,#FFFFFF_100%)] dark:bg-[radial-gradient(circle_at_50%_45%,#242D61_0%,#1B224B_60%,#141A3B_100%)]">
-                <div className="w-14 h-14 rounded-2xl bg-white dark:bg-[#242D61] border border-[#DCE6FA] dark:border-[#3D4B94] shadow-[0_8px_24px_rgba(82,104,255,0.18)] flex items-center justify-center text-[#5268FF] dark:text-[#9DB0FF] mx-auto mb-3 group-hover:-translate-y-1 transition-transform duration-300">
+              <div className="group relative flex flex-col items-center justify-center w-full h-48 border-2 border-dashed border-[#C7D4FF] dark:border-[#3D4B94] hover:border-[#5268FF] rounded-2xl transition-all cursor-pointer overflow-hidden bg-[radial-gradient(circle_at_50%_45%,#EBF0FF_0%,#F6F8FC_55%,#FFFFFF_100%)] dark:bg-[radial-gradient(circle_at_50%_45%,#242D61_0%,#1B224B_60%,#141A3B_100%)]">
+                <div className="w-14 h-14 rounded-2xl bg-white dark:bg-[#242D61] border border-[#DCE6FA] dark:border-[#3D4B94] shadow-[0_10px_28px_rgba(82,104,255,0.2)] flex items-center justify-center text-[#5268FF] dark:text-[#9DB0FF] mx-auto mb-3 group-hover:-translate-y-1 transition-transform duration-300">
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
                   </svg>
                 </div>
-                <span className="text-[#4F5783] dark:text-[#B3C0EB] font-medium text-sm transition-colors tracking-wide px-4 text-center group-hover:text-[#5268FF] dark:group-hover:text-white">
+                <span className="text-[#2D325A] dark:text-[#F0F4FF] font-semibold text-sm transition-colors tracking-wide px-4 text-center group-hover:text-[#5268FF] dark:group-hover:text-[#9DB0FF]">
                   Click or drag PDF resume here
+                </span>
+                <span className="text-xs text-[#5A628A] dark:text-[#8A99CF] mt-1">
+                  Parsed locally with PDF.js + Gemini fallback
                 </span>
                 <input
                   id="resumeUpload"
@@ -357,7 +394,7 @@ export default function ProfileInput({ onNext, isModelReady, catalogSkills = [] 
                   </button>
                 </div>
                 <p className="text-[#5A628A] dark:text-[#B3C0EB] text-xs mt-3 font-normal leading-relaxed">
-                  We scan your public repositories to build a Proof-of-Work skill profile.
+                  We inspect your public repositories to build a Proof-of-Work skill profile.
                 </p>
               </div>
             )}
@@ -374,18 +411,42 @@ export default function ProfileInput({ onNext, isModelReady, catalogSkills = [] 
           </div>
         )}
 
+        {/* Quick-Try Role Stack Presets */}
+        {!uploadedFileName && !isExtracting && (
+          <div className="mb-7">
+            <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-[#5A628A] dark:text-[#8A99CF] mb-2.5 ml-1">
+              <Sparkles className="w-3.5 h-3.5 text-[#5268FF] dark:text-[#9DB0FF]" />
+              <span>Quick-Try Career Stacks</span>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {ROLE_PRESETS.map((preset) => (
+                <button
+                  key={preset.label}
+                  type="button"
+                  onClick={() => handleApplyPreset(preset)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer min-h-[34px] ${
+                    skills === preset.skills
+                      ? 'bg-[#EEF2FF] dark:bg-[#242D61] text-[#5268FF] dark:text-[#9DB0FF] border-[#5268FF]'
+                      : 'bg-[#F4F7FF] dark:bg-[#141A3B] text-[#4F5783] dark:text-[#B3C0EB] border-[#DCE6FA] dark:border-[#2C3770] hover:border-[#5268FF]/50 hover:text-[#2D325A] dark:hover:text-white'
+                  }`}
+                >
+                  {preset.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
         <button
           type="button"
           onClick={handleSubmit}
           disabled={!skills.trim() || isExtracting || !isModelReady}
-          className="w-full relative flex items-center justify-center gap-3 bg-[#5268FF] hover:bg-[#4256E8] text-white font-semibold text-base sm:text-lg py-4 sm:py-5 rounded-2xl transition-transform active:scale-[0.98] shadow-[0_6px_20px_rgba(82,104,255,0.28)] border-none disabled:bg-[#E8EEFF] dark:disabled:bg-[#242D61] disabled:text-[#5268FF]/70 dark:disabled:text-[#8FA2DB] disabled:cursor-not-allowed disabled:shadow-none cursor-pointer"
+          className="group w-full relative flex items-center justify-center gap-3 kyc-cta-gradient hover:brightness-105 text-white font-semibold text-base sm:text-lg py-4 sm:py-5 rounded-2xl transition-all active:scale-[0.98] shadow-[0_10px_28px_rgba(82,104,255,0.34)] border-none disabled:opacity-55 disabled:cursor-not-allowed disabled:shadow-none cursor-pointer"
         >
           <span className="tracking-wide">
             {isModelReady ? 'Find Matching Roles' : 'Preparing AI Engine...'}
           </span>
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-          </svg>
+          <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
         </button>
       </div>
     </div>

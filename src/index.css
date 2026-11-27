@@ -5,45 +5,109 @@
 @theme {
   --color-navy-950: var(--theme-canvas-bg);
   --color-navy-900: var(--theme-surface-bg);
+  --shadow-2xs: 0 1px rgba(45, 50, 90, 0.05);
+  --shadow-xs: 0 1px 2px 0 rgba(45, 50, 90, 0.06);
+  --shadow-sm: 0 1px 3px 0 rgba(45, 50, 90, 0.08), 0 1px 2px -1px rgba(45, 50, 90, 0.05);
+  --shadow-md: 0 4px 8px -1px rgba(45, 50, 90, 0.09), 0 2px 4px -2px rgba(45, 50, 90, 0.06);
+  --shadow-lg: 0 10px 20px -3px rgba(45, 50, 90, 0.1), 0 4px 8px -4px rgba(45, 50, 90, 0.06);
+  --shadow-xl: 0 20px 30px -5px rgba(45, 50, 90, 0.12), 0 8px 12px -6px rgba(45, 50, 90, 0.06);
+  --shadow-2xl: 0 25px 50px -12px rgba(45, 50, 90, 0.24);
 }
 
 :root {
+  color-scheme: light dark;
+  --in-oklab: ;
+  --in-oklch: ;
+
+  /* Physics-based tactile easing (with standard fallback at use-site) */
+  --spring-easing: linear(
+    0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017 18.8%,
+    1.077 21.1%, 1.118 23.8%, 1.132 26.8%, 1.119 30.6%, 1.031 40.3%,
+    0.996 46.2%, 0.985 52.8%, 1.003 73.1%, 1
+  );
+
+  /* Brand & Accent */
+  --color-accent: #5268FF;
+  --color-accent-light: #5268FF;
+  --color-accent-dark: #7C92FF;
+
   /* LIGHT MODE (DEFAULT) - Cool Ice Alabaster & Velvety Dusk Navy (Zero Black) */
   --theme-canvas-bg: #F6F8FC;
-  --theme-surface-bg: rgba(255, 255, 255, 0.96);
+  --theme-surface-bg: rgba(255, 255, 255, 0.92);
   --theme-text-primary: #2D325A;
   --theme-text-secondary: #4F5783;
-  --theme-text-muted: #747EA8;
+  --theme-text-muted: #6E78A3;
 
   --theme-border: rgba(45, 50, 90, 0.1);
-  --theme-card-shadow: 0 10px 30px -10px rgba(45, 50, 90, 0.08);
-  --theme-card-shadow-hover: 0 16px 35px -10px rgba(45, 50, 90, 0.14);
+  --theme-card-shadow:
+    0 1px 2px rgba(45, 50, 90, 0.04),
+    0 10px 28px -8px rgba(45, 50, 90, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --theme-card-shadow-hover:
+    0 4px 10px rgba(45, 50, 90, 0.05),
+    0 22px 44px -12px rgba(82, 104, 255, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
 
-  --bg-gradient: radial-gradient(circle at 15% 50%, rgba(82, 104, 255, 0.06), transparent 28%),
-                 radial-gradient(circle at 85% 30%, rgba(99, 102, 241, 0.05), transparent 28%);
+  --scrollbar-thumb: rgba(82, 104, 255, 0.34);
+  --scrollbar-track: transparent;
+  --dialog-backdrop: rgba(45, 50, 90, 0.44);
+
+  --bg-gradient:
+    radial-gradient(60% 45% at 12% 8%, rgba(82, 104, 255, 0.1), transparent 70%),
+    radial-gradient(50% 45% at 88% 18%, rgba(56, 189, 248, 0.08), transparent 70%),
+    radial-gradient(45% 45% at 52% 92%, rgba(168, 85, 247, 0.06), transparent 70%);
+
+  accent-color: var(--color-accent-light);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@supports (background: linear-gradient(in oklab, white, navy)) {
+  :root {
+    --in-oklab: in oklab;
+    --in-oklch: in oklch;
+  }
+}
+
+html.light {
+  color-scheme: light;
 }
 
 html.dark, :root.dark {
+  color-scheme: dark;
+
   /* DARK MODE - Rich Royal Midnight Indigo (Zero Black / Zero Charcoal) */
   --theme-canvas-bg: #121735;
-  --theme-surface-bg: #1B224B;
+  --theme-surface-bg: rgba(27, 34, 75, 0.88);
   --theme-text-primary: #F0F4FF;
   --theme-text-secondary: #B3C0EB;
   --theme-text-muted: #8A99CF;
 
-  --theme-border: rgba(140, 165, 255, 0.16);
-  --theme-card-shadow: 0 10px 40px -10px rgba(18, 23, 53, 0.65);
-  --theme-card-shadow-hover: 0 16px 45px -10px rgba(18, 23, 53, 0.85);
+  --theme-border: rgba(157, 176, 255, 0.18);
+  --theme-card-shadow:
+    0 2px 6px rgba(18, 23, 53, 0.45),
+    0 14px 36px -10px rgba(18, 23, 53, 0.65),
+    inset 0 1px 0 rgba(157, 176, 255, 0.16);
+  --theme-card-shadow-hover:
+    0 8px 18px rgba(18, 23, 53, 0.55),
+    0 24px 48px -12px rgba(82, 104, 255, 0.28),
+    inset 0 1px 0 rgba(157, 176, 255, 0.28);
 
-  --bg-gradient: radial-gradient(circle at 15% 50%, rgba(82, 104, 255, 0.14), transparent 32%),
-                 radial-gradient(circle at 85% 30%, rgba(99, 102, 241, 0.12), transparent 30%);
+  --scrollbar-thumb: rgba(157, 176, 255, 0.34);
+  --dialog-backdrop: rgba(18, 23, 53, 0.78);
+
+  --bg-gradient:
+    radial-gradient(60% 45% at 15% 10%, rgba(82, 104, 255, 0.22), transparent 70%),
+    radial-gradient(50% 45% at 85% 20%, rgba(168, 85, 247, 0.15), transparent 70%),
+    radial-gradient(55% 45% at 50% 95%, rgba(6, 182, 212, 0.1), transparent 70%);
+
+  accent-color: var(--color-accent-dark);
 }
 
 html, body, #root {
   min-height: 100vh;
   background-color: var(--theme-canvas-bg);
   color: var(--theme-text-primary);
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color 0.28s ease, color 0.28s ease;
 }
 
 body {
@@ -54,11 +118,137 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-.chromatic-accent {
-  color: #5268FF;
-  text-shadow: -1.2px 0px 0px rgba(0, 229, 255, 0.75), 1.2px 0px 0px rgba(255, 46, 147, 0.65);
+/* Precision Architectural Grid Overlay */
+.kyc-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(82, 104, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(82, 104, 255, 0.055) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, rgba(255, 255, 255, 1) 20%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, rgba(255, 255, 255, 1) 20%, transparent 100%);
 }
 
+html.dark .kyc-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(157, 176, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(157, 176, 255, 0.07) 1px, transparent 1px);
+}
+
+/* Flagship Glass Bento Surfaces with Multi-Layer Shadows */
+.kyc-card {
+  background: var(--theme-surface-bg);
+  box-shadow: var(--theme-card-shadow);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  transition: transform 0.55s ease-out, box-shadow 0.35s ease, border-color 0.25s ease;
+  transition-timing-function: var(--spring-easing), ease, ease;
+}
+
+.kyc-card-interactive:hover {
+  box-shadow: var(--theme-card-shadow-hover);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kyc-card-interactive:hover {
+    transform: translateY(-4px);
+  }
+}
+
+.kyc-cta-gradient {
+  background: linear-gradient(135deg, #5268FF 0%, #4355E8 52%, #6366F1 100%);
+  background: linear-gradient(135deg var(--in-oklch), #5268FF 0%, #4355E8 52%, #6366F1 100%);
+}
+
+.kyc-velvet-banner {
+  background: linear-gradient(135deg, #2D325A 0%, #37407A 55%, #232850 100%);
+  background: linear-gradient(135deg var(--in-oklab), #2D325A 0%, #37407A 55%, #232850 100%);
+}
+
+.chromatic-accent {
+  color: #5268FF;
+  text-shadow: -1.2px 0px 0px rgba(0, 229, 255, 0.78), 1.2px 0px 0px rgba(255, 46, 147, 0.65);
+}
+
+/* Native Top-Layer Modal <dialog> with @starting-style & Fallback */
+dialog.kyc-dialog {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: calc(100vw - 1.5rem);
+  max-height: calc(100dvh - 2rem);
+  overflow: visible;
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.34s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.kyc-dialog {
+    transform: translateY(10px) scale(0.96);
+    transition-timing-function: var(--spring-easing);
+  }
+}
+
+dialog.kyc-dialog[open]:where(:not([data-closing])) {
+  display: flex;
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(0) scale(1);
+
+    @starting-style {
+      transform: translateY(12px) scale(0.96);
+    }
+  }
+}
+
+dialog.kyc-dialog[data-closing] {
+  display: flex;
+}
+
+dialog.kyc-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.kyc-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: transparent;
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.kyc-dialog[open]:where(:not([data-closing]))::backdrop {
+  background-color: var(--dialog-backdrop);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  @starting-style {
+    background-color: transparent;
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.kyc-dialog {
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out;
+  }
+}
+
+/* Entrance & Orbital Animations (Motion-respectful) */
 @keyframes kycFadeIn {
   from {
     opacity: 0;
@@ -79,33 +269,69 @@ body {
   }
 }
 
+@keyframes kycOrbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .animate-fade-in-up {
-  animation: kycFadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: kycFadeIn 0.25s ease-out both;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-fade-in-up {
+    animation: kycFadeInUp 0.5s var(--spring-easing) both;
+  }
 }
 
 .animate-in.fade-in {
   animation: kycFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Indigo-tinted Custom Scrollbar */
-::-webkit-scrollbar,
-.custom-scrollbar::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+.kyc-orbit-slow {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: kycOrbitSpin 48s linear infinite;
+  }
 }
 
-::-webkit-scrollbar-track,
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: transparent;
+.kyc-orbit-reverse {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: kycOrbitSpin 64s linear infinite reverse;
+  }
 }
 
-::-webkit-scrollbar-thumb,
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(82, 104, 255, 0.28);
-  border-radius: 9999px;
+@media (forced-colors: active) {
+  .kyc-card,
+  dialog.kyc-dialog {
+    border: 1px solid CanvasText;
+  }
 }
 
-::-webkit-scrollbar-thumb:hover,
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(82, 104, 255, 0.5);
+/* Legacy WebKit scrollbar fallback gated behind @supports not */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar,
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track,
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb,
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover,
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(82, 104, 255, 0.55);
+  }
 }

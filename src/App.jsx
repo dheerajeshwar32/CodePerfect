@@ -56,13 +56,16 @@ function App() {
   }, [vectorizedJobsData]);
 
   useEffect(() => {
+    const root = document.documentElement;
     if (isDarkMode) {
-      document.documentElement.classList.add('dark');
-      document.documentElement.classList.remove('light');
+      root.classList.add('dark');
+      root.classList.remove('light');
+      root.style.colorScheme = 'dark';
       localStorage.setItem('kyc_theme', 'dark');
     } else {
-      document.documentElement.classList.remove('dark');
-      document.documentElement.classList.add('light');
+      root.classList.remove('dark');
+      root.classList.add('light');
+      root.style.colorScheme = 'light';
       localStorage.setItem('kyc_theme', 'light');
     }
   }, [isDarkMode]);
@@ -164,7 +167,7 @@ function App() {
     if (engineStatus === 'offline') {
       setTimeout(() => {
         computeAndShowMatches(null, userSkills);
-      }, 350);
+      }, 450);
     } else {
       aiWorker.current.postMessage({
         type: 'EMBED',
@@ -223,10 +226,10 @@ function App() {
     >
       {/* Top Navbar */}
       <header
-        className={`sticky top-0 z-50 w-full h-16 px-4 sm:px-8 flex items-center justify-between gap-2 transition-colors duration-300 ${
+        className={`sticky top-0 z-40 w-full h-16 px-4 sm:px-8 flex items-center justify-between gap-2 transition-colors duration-300 ${
           isLandingView
             ? 'bg-transparent border-b border-transparent'
-            : 'bg-white/85 dark:bg-[#161D42]/85 backdrop-blur-xl border-b border-[#DCE6FA] dark:border-[#2C3770]'
+            : 'bg-white/80 dark:bg-[#161D42]/80 backdrop-blur-2xl border-b border-[#DCE6FA] dark:border-[#2C3770] shadow-[0_4px_24px_-8px_rgba(45,50,90,0.06)] dark:shadow-[0_4px_24px_-8px_rgba(18,23,53,0.4)]'
         }`}
       >
         {/* Authentic Multi-Color KYC Logo */}
@@ -244,13 +247,14 @@ function App() {
 
         {/* Navigation Tabs (Authenticated or Guest) */}
         {!isLandingView && (
-          <nav className="hidden md:flex items-center gap-2.5 mr-auto ml-8" aria-label="Primary navigation">
+          <nav className="hidden md:flex items-center gap-2 mr-auto ml-8 bg-[#F1F5FF] dark:bg-[#141A3B] p-1 rounded-full border border-[#DCE6FA] dark:border-[#2C3770]" aria-label="Primary navigation">
             <button
               type="button"
               onClick={() => setCurrentScreen(jobMatches.length > 0 ? 'results' : 'input')}
-              className={`text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full transition-colors cursor-pointer ${
+              aria-current={currentScreen !== 'dashboard' ? 'page' : undefined}
+              className={`text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full transition-all cursor-pointer ${
                 currentScreen !== 'dashboard'
-                  ? 'bg-[#EEF2FF] dark:bg-[#242D61] text-[#5268FF] dark:text-[#9DB0FF] border border-[#C7D4FF] dark:border-[#3D4B94]'
+                  ? 'bg-white dark:bg-[#242D61] text-[#5268FF] dark:text-[#9DB0FF] shadow-xs border border-[#DCE6FA] dark:border-[#3D4B94]'
                   : 'text-[#5A628A] dark:text-[#B3C0EB] hover:text-[#2D325A] dark:hover:text-white'
               }`}
             >
@@ -259,9 +263,10 @@ function App() {
             <button
               type="button"
               onClick={handleOpenDashboard}
-              className={`text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full transition-colors flex items-center gap-2 cursor-pointer ${
+              aria-current={currentScreen === 'dashboard' ? 'page' : undefined}
+              className={`text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full transition-all flex items-center gap-2 cursor-pointer ${
                 currentScreen === 'dashboard'
-                  ? 'bg-[#EEF2FF] dark:bg-[#242D61] text-[#5268FF] dark:text-[#9DB0FF] border border-[#C7D4FF] dark:border-[#3D4B94]'
+                  ? 'bg-white dark:bg-[#242D61] text-[#5268FF] dark:text-[#9DB0FF] shadow-xs border border-[#DCE6FA] dark:border-[#3D4B94]'
                   : 'text-[#5A628A] dark:text-[#B3C0EB] hover:text-[#2D325A] dark:hover:text-white'
               }`}
             >
@@ -328,12 +333,14 @@ function App() {
             onClick={() => setIsDarkMode(!isDarkMode)}
             className="relative w-12 h-6.5 rounded-full bg-[#E3EAFA] dark:bg-[#242D61] border border-[#C7D4FF] dark:border-[#3D4B94] p-0.5 flex items-center cursor-pointer transition-colors focus:outline-none shrink-0"
             aria-label="Toggle color theme"
+            aria-pressed={isDarkMode}
             title={isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
           >
             <span
-              className={`w-5.5 h-5.5 rounded-full shadow-sm flex items-center justify-center transform transition-transform duration-200 ${
+              className={`w-5.5 h-5.5 rounded-full shadow-sm flex items-center justify-center transform transition-transform duration-300 ${
                 isDarkMode ? 'translate-x-0 bg-[#F0F4FF]' : 'translate-x-5.5 bg-[#2D325A]'
               }`}
+              style={{ transitionTimingFunction: 'var(--spring-easing)' }}
             >
               {isDarkMode ? (
                 <Moon className="w-3 h-3 text-[#2D325A]" />
@@ -349,11 +356,12 @@ function App() {
       {!isLandingView && (
         <nav
           aria-label="Mobile navigation"
-          className="fixed bottom-0 inset-x-0 z-50 flex md:hidden items-center justify-around bg-white/95 dark:bg-[#161D42]/95 backdrop-blur-2xl border-t border-[#DCE6FA] dark:border-[#2C3770] pb-[calc(0.5rem+env(safe-area-inset-bottom))] pt-1.5 px-2"
+          className="fixed bottom-0 inset-x-0 z-40 flex md:hidden items-center justify-around bg-white/95 dark:bg-[#161D42]/95 backdrop-blur-2xl border-t border-[#DCE6FA] dark:border-[#2C3770] pb-[calc(0.5rem+env(safe-area-inset-bottom))] pt-1.5 px-2"
         >
           <button
             type="button"
             onClick={() => setCurrentScreen(jobMatches.length > 0 ? 'results' : 'input')}
+            aria-current={currentScreen !== 'dashboard' ? 'page' : undefined}
             className={`flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl min-h-[36px] cursor-pointer ${
               currentScreen !== 'dashboard' ? 'text-[#5268FF] dark:text-[#9DB0FF]' : 'text-[#5A628A] dark:text-[#B3C0EB]'
             }`}
@@ -364,6 +372,7 @@ function App() {
           <button
             type="button"
             onClick={handleOpenDashboard}
+            aria-current={currentScreen === 'dashboard' ? 'page' : undefined}
             className={`flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl min-h-[36px] cursor-pointer ${
               currentScreen === 'dashboard' ? 'text-[#5268FF] dark:text-[#9DB0FF]' : 'text-[#5A628A] dark:text-[#B3C0EB]'
             }`}

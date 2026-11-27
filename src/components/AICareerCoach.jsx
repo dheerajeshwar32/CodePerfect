@@ -11,7 +11,7 @@ export default function AICareerCoach({
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 750);
+    const timer = setTimeout(() => setLoading(false), 650);
     return () => clearTimeout(timer);
   }, []);
 
@@ -60,7 +60,7 @@ export default function AICareerCoach({
         <button
           type="button"
           onClick={onClose}
-          className="p-2 rounded-full bg-[#EEF2FF] dark:bg-[#242D61] hover:bg-[#E0E7FF] dark:hover:bg-[#2E3978] transition-colors text-[#2D325A] dark:text-[#F0F4FF] border border-[#DCE6FA] dark:border-[#3D4B94] cursor-pointer min-h-[36px] min-w-[36px] flex items-center justify-center"
+          className="p-2 rounded-full bg-white dark:bg-[#242D61] hover:bg-[#EEF2FF] dark:hover:bg-[#2E3978] transition-colors text-[#2D325A] dark:text-[#F0F4FF] border border-[#DCE6FA] dark:border-[#3D4B94] shadow-xs cursor-pointer min-h-[36px] min-w-[36px] flex items-center justify-center"
           title="Back to Dashboard"
           aria-label="Back to Dashboard"
         >
@@ -91,47 +91,52 @@ export default function AICareerCoach({
         <div className="w-full max-w-5xl mx-auto animate-fade-in-up">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Global Ranking Card */}
-            <div className="col-span-1 md:col-span-2 bg-white dark:bg-[#1B224B] border border-[#DCE6FA] dark:border-[#2C3770] rounded-3xl p-6 sm:p-8 shadow-[0_8px_28px_-10px_rgba(45,50,90,0.08)] dark:shadow-[0_10px_35px_-10px_rgba(18,23,53,0.55)] relative overflow-hidden group hover:border-[#5268FF]/40 transition-colors duration-500">
-              <div className="flex items-center gap-4 mb-8">
-                <div className="w-12 h-12 rounded-2xl bg-[#5268FF]/10 flex items-center justify-center border border-[#5268FF]/25 text-[#5268FF] dark:text-[#9DB0FF]">
-                  <Target className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-[#2D325A] dark:text-[#F0F4FF]">Global Percentile</h3>
-                  <p className="text-[11px] font-bold tracking-wider uppercase text-[#5A628A] dark:text-[#8A99CF]">
-                    Among 2.4M Verified Engineers
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-end gap-5 sm:gap-6 mb-8">
-                <div className="text-6xl sm:text-7xl font-extrabold tracking-tight text-[#2D325A] dark:text-[#F0F4FF] leading-none">
-                  {insights.percentile}
-                  <span className="text-2xl font-bold text-[#5A628A] dark:text-[#B3C0EB] ml-1">th</span>
-                </div>
-                <div className="pb-2">
-                  <div className="flex items-center gap-1.5 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 px-3 py-1 rounded-full text-xs font-semibold">
-                    <ArrowUpRight className="w-3.5 h-3.5" /> +2% this month
+            <article className="col-span-1 md:col-span-2 kyc-velvet-banner text-white border border-[#5268FF]/40 rounded-3xl p-6 sm:p-8 shadow-[0_22px_50px_-14px_rgba(45,50,90,0.45)] relative overflow-hidden">
+              <div className="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full bg-[#5268FF]/25 blur-3xl" aria-hidden="true" />
+              <div className="relative z-10">
+                <div className="flex items-center gap-4 mb-8">
+                  <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center border border-white/15 text-[#9DB0FF]">
+                    <Target className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h2 className="text-lg font-bold text-white">Global Percentile</h2>
+                    <p className="text-[11px] font-bold tracking-wider uppercase text-[#B3C0EB]">
+                      Among 2.4M Verified Engineers
+                    </p>
                   </div>
                 </div>
-              </div>
 
-              <div className="w-full bg-[#EEF2FF] dark:bg-[#141A3B] h-3.5 rounded-full overflow-hidden border border-[#DCE6FA] dark:border-[#2C3770] relative">
-                <div
-                  className="absolute inset-y-0 left-0 bg-gradient-to-r from-[#5268FF] to-[#38BDF8] rounded-full shadow-[0_0_12px_rgba(82,104,255,0.4)] transition-[width] duration-700"
-                  style={{ width: `${insights.percentile}%` }}
-                ></div>
+                <div className="flex items-end gap-5 sm:gap-6 mb-8">
+                  <div className="text-6xl sm:text-7xl font-extrabold tracking-tight chromatic-accent leading-none">
+                    {insights.percentile}
+                    <span className="text-2xl font-bold text-[#C7D4FF] ml-1" style={{ textShadow: 'none' }}>
+                      th
+                    </span>
+                  </div>
+                  <div className="pb-2">
+                    <div className="flex items-center gap-1.5 bg-emerald-400/15 text-emerald-200 border border-emerald-400/30 px-3 py-1 rounded-full text-xs font-semibold">
+                      <ArrowUpRight className="w-3.5 h-3.5" /> +2% this month
+                    </div>
+                  </div>
+                </div>
+
+                <div className="w-full bg-white/10 h-3.5 rounded-full overflow-hidden border border-white/15 relative">
+                  <div
+                    className="absolute inset-y-0 left-0 bg-gradient-to-r from-[#5268FF] to-[#38BDF8] rounded-full shadow-[0_0_16px_rgba(56,189,248,0.6)] transition-[width] duration-700"
+                    style={{ width: `${insights.percentile}%` }}
+                  ></div>
+                </div>
               </div>
-            </div>
+            </article>
 
             {/* AI Recommendation Strategy */}
-            <div className="col-span-1 bg-white dark:bg-[#1B224B] border border-[#DCE6FA] dark:border-[#2C3770] rounded-3xl p-6 sm:p-8 shadow-[0_8px_28px_-10px_rgba(45,50,90,0.08)] dark:shadow-[0_10px_35px_-10px_rgba(18,23,53,0.55)] flex flex-col justify-between hover:border-[#5268FF]/40 transition-colors duration-500">
+            <article className="col-span-1 kyc-card kyc-card-interactive border border-[#DCE6FA] dark:border-[#2C3770] rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
               <div>
                 <div className="flex items-center gap-3 mb-6">
                   <div className="w-10 h-10 rounded-xl bg-[#5268FF]/10 flex items-center justify-center border border-[#5268FF]/25 text-[#5268FF] dark:text-[#9DB0FF]">
                     <Rocket className="w-5 h-5" />
                   </div>
-                  <h3 className="text-lg font-bold text-[#2D325A] dark:text-[#F0F4FF]">AI Strategy</h3>
+                  <h2 className="text-lg font-bold text-[#2D325A] dark:text-[#F0F4FF]">AI Strategy</h2>
                 </div>
 
                 <p className="text-[#4F5783] dark:text-[#B3C0EB] text-sm leading-relaxed mb-6 font-normal">
@@ -157,15 +162,15 @@ export default function AICareerCoach({
               <button
                 type="button"
                 onClick={() => onInitiateTraining?.(insights.recommendedSkill)}
-                className="w-full py-3.5 mt-6 bg-[#5268FF] hover:bg-[#4355E8] text-white font-semibold rounded-2xl shadow-[0_4px_14px_rgba(82,104,255,0.3)] transition-transform active:scale-[0.98] cursor-pointer text-sm min-h-[44px]"
+                className="w-full py-3.5 mt-6 kyc-cta-gradient hover:brightness-105 text-white font-semibold rounded-2xl shadow-[0_8px_22px_rgba(82,104,255,0.34)] transition-transform active:scale-[0.98] cursor-pointer text-sm min-h-[44px]"
               >
                 Initiate Training
               </button>
-            </div>
+            </article>
 
             {/* Enterprise Compatibility Matrix */}
-            <div className="col-span-1 md:col-span-3 bg-white dark:bg-[#1B224B] border border-[#DCE6FA] dark:border-[#2C3770] rounded-3xl p-6 sm:p-8 shadow-[0_8px_28px_-10px_rgba(45,50,90,0.08)] dark:shadow-[0_10px_35px_-10px_rgba(18,23,53,0.55)]">
-              <h3 className="text-lg font-bold text-[#2D325A] dark:text-[#F0F4FF] mb-6">Enterprise Compatibility</h3>
+            <article className="col-span-1 md:col-span-3 kyc-card border border-[#DCE6FA] dark:border-[#2C3770] rounded-3xl p-6 sm:p-8">
+              <h2 className="text-lg font-bold text-[#2D325A] dark:text-[#F0F4FF] mb-6">Enterprise Compatibility</h2>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {insights.companies.map((company) => (
@@ -174,9 +179,9 @@ export default function AICareerCoach({
                     className="bg-[#F4F7FF] dark:bg-[#141A3B] border border-[#DCE6FA] dark:border-[#2C3770] rounded-2xl p-5 flex items-center justify-between hover:border-[#5268FF]/40 transition-colors"
                   >
                     <div className="min-w-0 pr-3">
-                      <h4 className="text-xl font-bold text-[#2D325A] dark:text-[#F0F4FF] mb-0.5 truncate">
+                      <h3 className="text-xl font-bold text-[#2D325A] dark:text-[#F0F4FF] mb-0.5 truncate">
                         {company.name}
-                      </h4>
+                      </h3>
                       <div className="text-[10px] font-bold tracking-wider uppercase text-[#5A628A] dark:text-[#8A99CF]">
                         Role Fit Index
                       </div>
@@ -204,7 +209,7 @@ export default function AICareerCoach({
                   </div>
                 ))}
               </div>
-            </div>
+            </article>
           </div>
         </div>
       )}

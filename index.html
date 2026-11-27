@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#F6F8FC" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#121735" media="(prefers-color-scheme: dark)" />
     <meta name="description" content="Upload your resume and let our 100% private, on-device AI engine match your skills with top-tier engineering roles. No data ever leaves your browser." />
@@ -16,12 +17,15 @@
       (function () {
         try {
           var saved = localStorage.getItem('kyc_theme');
+          var root = document.documentElement;
           if (saved === 'dark') {
-            document.documentElement.classList.add('dark');
-            document.documentElement.classList.remove('light');
+            root.classList.add('dark');
+            root.classList.remove('light');
+            root.style.colorScheme = 'dark';
           } else {
-            document.documentElement.classList.remove('dark');
-            document.documentElement.classList.add('light');
+            root.classList.remove('dark');
+            root.classList.add('light');
+            root.style.colorScheme = 'light';
           }
         } catch (e) {}
       })();
