@@ -3,15 +3,18 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
+  --font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   --color-navy-950: var(--theme-canvas-bg);
   --color-navy-900: var(--theme-surface-bg);
-  --shadow-2xs: 0 1px rgba(45, 50, 90, 0.05);
-  --shadow-xs: 0 1px 2px 0 rgba(45, 50, 90, 0.06);
-  --shadow-sm: 0 1px 3px 0 rgba(45, 50, 90, 0.08), 0 1px 2px -1px rgba(45, 50, 90, 0.05);
-  --shadow-md: 0 4px 8px -1px rgba(45, 50, 90, 0.09), 0 2px 4px -2px rgba(45, 50, 90, 0.06);
-  --shadow-lg: 0 10px 20px -3px rgba(45, 50, 90, 0.1), 0 4px 8px -4px rgba(45, 50, 90, 0.06);
-  --shadow-xl: 0 20px 30px -5px rgba(45, 50, 90, 0.12), 0 8px 12px -6px rgba(45, 50, 90, 0.06);
-  --shadow-2xl: 0 25px 50px -12px rgba(45, 50, 90, 0.24);
+  --shadow-2xs: 0 1px rgba(18, 57, 52, 0.05);
+  --shadow-xs: 0 1px 2px 0 rgba(18, 57, 52, 0.06);
+  --shadow-sm: 0 1px 3px 0 rgba(18, 57, 52, 0.08), 0 1px 2px -1px rgba(18, 57, 52, 0.05);
+  --shadow-md: 0 4px 8px -1px rgba(18, 57, 52, 0.09), 0 2px 4px -2px rgba(18, 57, 52, 0.06);
+  --shadow-lg: 0 10px 20px -3px rgba(18, 57, 52, 0.1), 0 4px 8px -4px rgba(18, 57, 52, 0.06);
+  --shadow-xl: 0 20px 30px -5px rgba(18, 57, 52, 0.12), 0 8px 12px -6px rgba(18, 57, 52, 0.06);
+  --shadow-2xl: 0 25px 50px -12px rgba(18, 57, 52, 0.24);
 }
 
 :root {
@@ -26,42 +29,42 @@
     0.996 46.2%, 0.985 52.8%, 1.003 73.1%, 1
   );
 
-  /* Brand & Accent */
-  --color-accent: #5268FF;
-  --color-accent-light: #5268FF;
-  --color-accent-dark: #7C92FF;
+  /* CodePerfect Exclusive Brand Tokens (Zero Black, Zero Indigo Clone) */
+  --color-accent: #0F766E;
+  --color-accent-light: #0F766E;
+  --color-accent-dark: #2DD4BF;
 
-  /* LIGHT MODE (DEFAULT) - Cool Ice Alabaster & Velvety Dusk Navy (Zero Black) */
-  --theme-canvas-bg: #F6F8FC;
-  --theme-surface-bg: rgba(255, 255, 255, 0.92);
-  --theme-text-primary: #2D325A;
-  --theme-text-secondary: #4F5783;
-  --theme-text-muted: #6E78A3;
+  /* LIGHT MODE (DEFAULT) - Warm Mineral Silk & Deep Botanical Spruce */
+  --theme-canvas-bg: #F7F5F0;
+  --theme-surface-bg: rgba(255, 254, 250, 0.94);
+  --theme-text-primary: #123934;
+  --theme-text-secondary: #3B5B56;
+  --theme-text-muted: #55716C;
 
-  --theme-border: rgba(45, 50, 90, 0.1);
+  --theme-border: rgba(18, 57, 52, 0.11);
   --theme-card-shadow:
-    0 1px 2px rgba(45, 50, 90, 0.04),
-    0 10px 28px -8px rgba(45, 50, 90, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    0 1px 2px rgba(18, 57, 52, 0.04),
+    0 12px 30px -10px rgba(18, 57, 52, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
   --theme-card-shadow-hover:
-    0 4px 10px rgba(45, 50, 90, 0.05),
-    0 22px 44px -12px rgba(82, 104, 255, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    0 6px 14px rgba(18, 57, 52, 0.06),
+    0 24px 44px -14px rgba(15, 118, 110, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
 
-  --scrollbar-thumb: rgba(82, 104, 255, 0.34);
+  --scrollbar-thumb: rgba(15, 118, 110, 0.34);
   --scrollbar-track: transparent;
-  --dialog-backdrop: rgba(45, 50, 90, 0.44);
+  --dialog-backdrop: rgba(18, 57, 52, 0.44);
 
   --bg-gradient:
-    radial-gradient(60% 45% at 12% 8%, rgba(82, 104, 255, 0.1), transparent 70%),
-    radial-gradient(50% 45% at 88% 18%, rgba(56, 189, 248, 0.08), transparent 70%),
-    radial-gradient(45% 45% at 52% 92%, rgba(168, 85, 247, 0.06), transparent 70%);
+    radial-gradient(60% 45% at 12% 8%, rgba(20, 184, 166, 0.09), transparent 70%),
+    radial-gradient(50% 45% at 88% 18%, rgba(245, 158, 11, 0.075), transparent 70%),
+    radial-gradient(45% 45% at 52% 94%, rgba(244, 63, 94, 0.045), transparent 70%);
 
   accent-color: var(--color-accent-light);
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
-@supports (background: linear-gradient(in oklab, white, navy)) {
+@supports (background: linear-gradient(in oklab, white, teal)) {
   :root {
     --in-oklab: in oklab;
     --in-oklch: in oklch;
@@ -75,30 +78,30 @@ html.light {
 html.dark, :root.dark {
   color-scheme: dark;
 
-  /* DARK MODE - Rich Royal Midnight Indigo (Zero Black / Zero Charcoal) */
-  --theme-canvas-bg: #121735;
-  --theme-surface-bg: rgba(27, 34, 75, 0.88);
-  --theme-text-primary: #F0F4FF;
-  --theme-text-secondary: #B3C0EB;
-  --theme-text-muted: #8A99CF;
+  /* DARK MODE - Deep Botanical Spruce Night (Zero Black / Zero Charcoal / Zero Navy) */
+  --theme-canvas-bg: #12312D;
+  --theme-surface-bg: rgba(24, 58, 53, 0.91);
+  --theme-text-primary: #F1FAF7;
+  --theme-text-secondary: #B6DCD4;
+  --theme-text-muted: #86BEB4;
 
-  --theme-border: rgba(157, 176, 255, 0.18);
+  --theme-border: rgba(94, 234, 212, 0.18);
   --theme-card-shadow:
-    0 2px 6px rgba(18, 23, 53, 0.45),
-    0 14px 36px -10px rgba(18, 23, 53, 0.65),
-    inset 0 1px 0 rgba(157, 176, 255, 0.16);
+    0 2px 8px rgba(14, 38, 35, 0.45),
+    0 16px 36px -12px rgba(14, 38, 35, 0.65),
+    inset 0 1px 0 rgba(94, 234, 212, 0.14);
   --theme-card-shadow-hover:
-    0 8px 18px rgba(18, 23, 53, 0.55),
-    0 24px 48px -12px rgba(82, 104, 255, 0.28),
-    inset 0 1px 0 rgba(157, 176, 255, 0.28);
+    0 8px 20px rgba(14, 38, 35, 0.55),
+    0 24px 48px -14px rgba(45, 212, 191, 0.22),
+    inset 0 1px 0 rgba(94, 234, 212, 0.24);
 
-  --scrollbar-thumb: rgba(157, 176, 255, 0.34);
-  --dialog-backdrop: rgba(18, 23, 53, 0.78);
+  --scrollbar-thumb: rgba(94, 234, 212, 0.34);
+  --dialog-backdrop: rgba(14, 38, 35, 0.78);
 
   --bg-gradient:
-    radial-gradient(60% 45% at 15% 10%, rgba(82, 104, 255, 0.22), transparent 70%),
-    radial-gradient(50% 45% at 85% 20%, rgba(168, 85, 247, 0.15), transparent 70%),
-    radial-gradient(55% 45% at 50% 95%, rgba(6, 182, 212, 0.1), transparent 70%);
+    radial-gradient(60% 45% at 15% 10%, rgba(20, 184, 166, 0.2), transparent 70%),
+    radial-gradient(50% 45% at 85% 20%, rgba(251, 191, 36, 0.1), transparent 70%),
+    radial-gradient(55% 45% at 50% 95%, rgba(16, 185, 129, 0.12), transparent 70%);
 
   accent-color: var(--color-accent-dark);
 }
@@ -111,30 +114,50 @@ html, body, #root {
 }
 
 body {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-sans);
+  font-size-adjust: from-font;
+  line-height: 1.5;
+  text-align: start;
   background-image: var(--bg-gradient);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Precision Architectural Grid Overlay */
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  font-size-adjust: from-font;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.kyc-hero-display {
+  font-size: clamp(2.35rem, 1.35rem + 3.4vw, 4.25rem);
+  line-height: 1.07;
+}
+
+/* Precision Swiss Coordinate Grid */
 .kyc-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(82, 104, 255, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(82, 104, 255, 0.055) 1px, transparent 1px);
-  background-size: 44px 44px;
+    radial-gradient(circle, rgba(15, 118, 110, 0.14) 1px, transparent 1px),
+    linear-gradient(to right, rgba(15, 118, 110, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 118, 110, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
   mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, rgba(255, 255, 255, 1) 20%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, rgba(255, 255, 255, 1) 20%, transparent 100%);
 }
 
 html.dark .kyc-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(157, 176, 255, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(157, 176, 255, 0.07) 1px, transparent 1px);
+    radial-gradient(circle, rgba(94, 234, 212, 0.14) 1px, transparent 1px),
+    linear-gradient(to right, rgba(94, 234, 212, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(94, 234, 212, 0.05) 1px, transparent 1px);
 }
 
-/* Flagship Glass Bento Surfaces with Multi-Layer Shadows */
+/* Elevated Silk & Spruce Glass Bento Surfaces */
 .kyc-card {
   background: var(--theme-surface-bg);
   box-shadow: var(--theme-card-shadow);
@@ -155,18 +178,37 @@ html.dark .kyc-grid-bg {
 }
 
 .kyc-cta-gradient {
-  background: linear-gradient(135deg, #5268FF 0%, #4355E8 52%, #6366F1 100%);
-  background: linear-gradient(135deg var(--in-oklch), #5268FF 0%, #4355E8 52%, #6366F1 100%);
+  background: linear-gradient(135deg, #0F766E 0%, #0D857B 55%, #115E59 100%);
+  background: linear-gradient(135deg var(--in-oklch), #0F766E 0%, #0D857B 55%, #115E59 100%);
 }
 
-.kyc-velvet-banner {
-  background: linear-gradient(135deg, #2D325A 0%, #37407A 55%, #232850 100%);
-  background: linear-gradient(135deg var(--in-oklab), #2D325A 0%, #37407A 55%, #232850 100%);
+.kyc-spotlight-banner {
+  background: linear-gradient(135deg, #133E39 0%, #19514A 54%, #10332F 100%);
+  background: linear-gradient(135deg var(--in-oklab), #133E39 0%, #19514A 54%, #10332F 100%);
 }
 
-.chromatic-accent {
-  color: #5268FF;
-  text-shadow: -1.2px 0px 0px rgba(0, 229, 255, 0.78), 1.2px 0px 0px rgba(255, 46, 147, 0.65);
+.kyc-score-display {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  background-image: linear-gradient(125deg, #5EEAD4 0%, #34D399 48%, #FBBF24 100%);
+  background-image: linear-gradient(125deg var(--in-oklch), #5EEAD4 0%, #34D399 48%, #FBBF24 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.kyc-score-display-light {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  background-image: linear-gradient(125deg, #0F766E 0%, #059669 52%, #D97706 100%);
+  background-image: linear-gradient(125deg var(--in-oklch), #0F766E 0%, #059669 52%, #D97706 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html.dark .kyc-score-display-light {
+  background-image: linear-gradient(125deg, #5EEAD4 0%, #34D399 52%, #FBBF24 100%);
 }
 
 /* Native Top-Layer Modal <dialog> with @starting-style & Fallback */
@@ -309,6 +351,12 @@ dialog.kyc-dialog[open]:where(:not([data-closing]))::backdrop {
   dialog.kyc-dialog {
     border: 1px solid CanvasText;
   }
+
+  .kyc-score-display,
+  .kyc-score-display-light {
+    color: CanvasText;
+    background-image: none;
+  }
 }
 
 /* Legacy WebKit scrollbar fallback gated behind @supports not */
@@ -328,10 +376,5 @@ dialog.kyc-dialog[open]:where(:not([data-closing]))::backdrop {
   .custom-scrollbar::-webkit-scrollbar-thumb {
     background: var(--scrollbar-thumb);
     border-radius: 9999px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover,
-  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: rgba(82, 104, 255, 0.55);
   }
 }

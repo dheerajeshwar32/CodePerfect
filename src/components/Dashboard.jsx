@@ -92,19 +92,19 @@ export default function Dashboard({ userProfile, jobMatches = [], onBack, user, 
         subject: 'Frontend',
         A: clamp(50 + feHits * 11 + (verifiedSkills.some((s) => /react|frontend/i.test(s)) ? 12 : 0)),
         fullMark: 100,
-        barColor: 'bg-[#5268FF]',
+        barColor: 'bg-[#0F766E] dark:bg-[#2DD4BF]',
       },
       {
         subject: 'Backend',
         A: clamp(40 + beHits * 12 + yrs * 3),
         fullMark: 100,
-        barColor: 'bg-[#10B981]',
+        barColor: 'bg-[#10B981] dark:bg-[#34D399]',
       },
       {
         subject: 'System Design',
         A: clamp(35 + sysHits * 12 + yrs * 5 + verifiedBonus),
         fullMark: 100,
-        barColor: 'bg-[#6366F1]',
+        barColor: 'bg-[#D97706] dark:bg-[#FBBF24]',
       },
       {
         subject: 'Soft Skills',
@@ -116,7 +116,7 @@ export default function Dashboard({ userProfile, jobMatches = [], onBack, user, 
         subject: 'Leadership',
         A: clamp(38 + yrs * 7 + verifiedBonus),
         fullMark: 100,
-        barColor: 'bg-[#3B82F6]',
+        barColor: 'bg-[#E11D48] dark:bg-[#FB7185]',
       },
     ];
   }, [profile, verifiedSkills]);
@@ -134,8 +134,8 @@ export default function Dashboard({ userProfile, jobMatches = [], onBack, user, 
         <Suspense
           fallback={
             <div className="flex-grow flex flex-col items-center justify-center p-12">
-              <div className="w-10 h-10 border-2 border-[#DCE6FA] dark:border-[#2C3770] border-t-[#5268FF] rounded-full animate-spin mb-4"></div>
-              <span className="text-xs font-semibold text-[#5A628A] dark:text-[#B3C0EB] tracking-widest uppercase">
+              <div className="w-10 h-10 border-2 border-[#E3DFD3] dark:border-[#2A5E56] border-t-[#0F766E] dark:border-t-[#2DD4BF] rounded-full animate-spin mb-4"></div>
+              <span className="font-mono text-xs font-semibold text-[#55716C] dark:text-[#86BEB4] tracking-widest uppercase">
                 Loading AI Coach...
               </span>
             </div>
@@ -146,6 +146,7 @@ export default function Dashboard({ userProfile, jobMatches = [], onBack, user, 
             userProfile={profile}
             jobMatches={jobMatches}
             verifiedCount={verifiedSkills.length}
+            isDarkMode={isDarkMode}
             onInitiateTraining={(skillName) => {
               setShowAICoach(false);
               setTestingSkill(skillName);
@@ -186,27 +187,27 @@ export default function Dashboard({ userProfile, jobMatches = [], onBack, user, 
         className="w-full max-w-md"
       >
         {viewingSkill && (
-          <div className="bg-white dark:bg-[#1B224B] border border-[#DCE6FA] dark:border-[#334185] rounded-3xl w-full p-6 sm:p-8 shadow-2xl relative">
+          <div className="bg-[#FFFEFA] dark:bg-[#183A35] border border-[#E3DFD3] dark:border-[#2A5E56] rounded-3xl w-full p-6 sm:p-8 shadow-2xl relative">
             <button
               type="button"
               onClick={() => setViewingSkill(null)}
               autoFocus
               aria-label="Close certificate preview"
-              className="absolute top-5 right-5 p-2 rounded-full bg-[#EEF2FF] dark:bg-[#242D61] text-[#5A628A] dark:text-[#B3C0EB] hover:text-[#2D325A] dark:hover:text-white cursor-pointer"
+              className="absolute top-5 right-5 p-2 rounded-full bg-[#F0EDE4] dark:bg-[#1D4640] text-[#55716C] dark:text-[#86BEB4] hover:text-[#123934] dark:hover:text-[#F1FAF7] cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
-            <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-600 dark:text-emerald-400 mb-5">
+            <div className="w-12 h-12 rounded-2xl bg-[#E7F6F3] dark:bg-[#1F5149] border border-[#BCE3DC] dark:border-[#35776D] flex items-center justify-center text-[#0F766E] dark:text-[#5EEAD4] mb-5">
               <CheckCircle2 className="w-6 h-6" />
             </div>
-            <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#0F766E] dark:text-[#5EEAD4]">
               Verified Arena Proof
             </span>
-            <h1 id="verifiedSkillModalTitle" className="text-2xl font-bold text-[#2D325A] dark:text-[#F0F4FF] mt-1 mb-3">
+            <h1 id="verifiedSkillModalTitle" className="font-display text-2xl font-bold text-[#123934] dark:text-[#F1FAF7] mt-1 mb-3">
               {viewingSkill}
             </h1>
-            <p className="text-sm text-[#4F5783] dark:text-[#B3C0EB] leading-relaxed mb-6">
-              Validated for <strong className="text-[#2D325A] dark:text-[#F0F4FF]">{userName}</strong> in the Live Code Arena sandbox. Ready to include on your matched applications.
+            <p className="text-sm text-[#3B5B56] dark:text-[#B6DCD4] leading-relaxed mb-6">
+              Validated for <strong className="text-[#123934] dark:text-[#F1FAF7]">{userName}</strong> in the Live Code Arena sandbox. Ready to include on your matched applications.
             </p>
             <div className="flex gap-3">
               <button
@@ -216,14 +217,14 @@ export default function Dashboard({ userProfile, jobMatches = [], onBack, user, 
                   setViewingSkill(null);
                   setTestingSkill(s);
                 }}
-                className="flex-1 py-2.5 px-4 rounded-xl bg-[#EEF2FF] dark:bg-[#242D61] text-[#5268FF] dark:text-[#9DB0FF] border border-[#C7D4FF] dark:border-[#3D4B94] font-semibold text-xs uppercase tracking-wider cursor-pointer hover:bg-[#E0E7FF] dark:hover:bg-[#2E3978] transition-colors"
+                className="flex-1 py-2.5 px-4 rounded-xl bg-[#E7F6F3] dark:bg-[#1F5149] text-[#0F766E] dark:text-[#5EEAD4] border border-[#BCE3DC] dark:border-[#35776D] font-semibold text-xs uppercase tracking-wider cursor-pointer hover:bg-[#D5EFE9] dark:hover:bg-[#276359] transition-colors"
               >
                 Retake Challenge
               </button>
               <button
                 type="button"
                 onClick={() => setViewingSkill(null)}
-                className="py-2.5 px-5 rounded-xl bg-[#F4F7FF] dark:bg-[#141A3B] text-[#2D325A] dark:text-[#F0F4FF] border border-[#DCE6FA] dark:border-[#2C3770] font-semibold text-xs uppercase tracking-wider cursor-pointer hover:bg-[#EEF2FF] dark:hover:bg-[#242D61] transition-colors"
+                className="py-2.5 px-5 rounded-xl bg-[#F0EDE4] dark:bg-[#153732] text-[#123934] dark:text-[#F1FAF7] border border-[#E3DFD3] dark:border-[#2A5E56] font-semibold text-xs uppercase tracking-wider cursor-pointer hover:bg-[#E7F6F3] dark:hover:bg-[#1F5149] transition-colors"
               >
                 Done
               </button>
@@ -238,15 +239,15 @@ export default function Dashboard({ userProfile, jobMatches = [], onBack, user, 
           <button
             type="button"
             onClick={onBack}
-            className="group flex items-center gap-2 text-[#4F5783] dark:text-[#B3C0EB] hover:text-[#5268FF] transition-colors mb-2.5 text-xs font-semibold uppercase tracking-widest cursor-pointer"
+            className="group flex items-center gap-2 font-mono text-[#3B5B56] dark:text-[#B6DCD4] hover:text-[#0F766E] dark:hover:text-[#5EEAD4] transition-colors mb-2.5 text-xs font-semibold uppercase tracking-widest cursor-pointer"
           >
             <svg className="w-4 h-4 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
             </svg>
             {hasMatches ? 'Back to Matches' : 'Back to Skill Input'}
           </button>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#2D325A] dark:text-[#F0F4FF] tracking-tight">
-            Spatial Dashboard
+          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#123934] dark:text-[#F1FAF7] tracking-tight">
+            Career Telemetry
           </h1>
         </div>
 
@@ -255,7 +256,7 @@ export default function Dashboard({ userProfile, jobMatches = [], onBack, user, 
           <button
             type="button"
             onClick={() => setShowAICoach(true)}
-            className="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-white dark:bg-[#1B224B] hover:bg-[#EEF2FF] dark:hover:bg-[#242D61] text-[#5268FF] dark:text-[#9DB0FF] border border-[#C7D4FF] dark:border-[#3D4B94] font-semibold px-5 py-3 rounded-2xl transition-all shadow-xs cursor-pointer min-h-[44px]"
+            className="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-[#FFFEFA] dark:bg-[#183A35] hover:bg-[#E7F6F3] dark:hover:bg-[#1F5149] text-[#0F766E] dark:text-[#5EEAD4] border border-[#BCE3DC] dark:border-[#35776D] font-semibold px-5 py-3 rounded-2xl transition-all shadow-xs cursor-pointer min-h-[44px]"
           >
             <Star className="w-4 h-4 sm:w-5 sm:h-5" />
             <span className="text-sm whitespace-nowrap">AI Career Coach</span>
@@ -269,7 +270,7 @@ export default function Dashboard({ userProfile, jobMatches = [], onBack, user, 
               }
               setShowVoiceInterview(true);
             }}
-            className="flex-1 sm:flex-none flex items-center justify-center gap-2 kyc-cta-gradient hover:brightness-105 text-white font-semibold px-5 py-3 rounded-2xl shadow-[0_8px_22px_rgba(82,104,255,0.34)] transition-transform active:scale-[0.98] cursor-pointer min-h-[44px]"
+            className="flex-1 sm:flex-none flex items-center justify-center gap-2 kyc-cta-gradient hover:brightness-105 text-white font-semibold px-5 py-3 rounded-2xl shadow-[0_8px_22px_rgba(15,118,110,0.3)] transition-transform active:scale-[0.98] cursor-pointer min-h-[44px]"
           >
             <Mic className="w-4 h-4 sm:w-5 sm:h-5" />
             <span className="text-sm whitespace-nowrap">Voice Interview</span>
@@ -277,19 +278,19 @@ export default function Dashboard({ userProfile, jobMatches = [], onBack, user, 
         </div>
       </div>
 
-      {/* Velvety Dusk Navy Executive Telemetry Banner */}
-      <section className="kyc-velvet-banner rounded-3xl p-6 sm:p-8 mb-6 border border-[#5268FF]/40 shadow-[0_20px_50px_-14px_rgba(45,50,90,0.45)] text-white relative overflow-hidden isolate">
-        <div className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#5268FF]/25 blur-3xl" aria-hidden="true" />
+      {/* Deep Botanical Spruce Spotlight Telemetry Banner */}
+      <section className="kyc-spotlight-banner rounded-3xl p-6 sm:p-8 mb-6 border border-[#2DD4BF]/35 shadow-[0_22px_50px_-14px_rgba(18,57,52,0.45)] text-white relative overflow-hidden isolate">
+        <div className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#2DD4BF]/20 blur-3xl" aria-hidden="true" />
         <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
           <div className="md:col-span-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] font-bold uppercase tracking-widest text-[#C7D4FF] mb-3">
-              <Sparkles className="w-3 h-3 text-[#38BDF8]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 font-mono text-[10px] font-bold uppercase tracking-widest text-[#5EEAD4] mb-3">
+              <Sparkles className="w-3 h-3 text-[#FBBF24]" />
               <span>Executive Career Intelligence</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-1.5">
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-1.5">
               {topJob ? `Best Fit: ${topJob.title}` : `Welcome back, ${userName}`}
             </h2>
-            <p className="text-sm text-[#D5E0FF] max-w-xl leading-relaxed">
+            <p className="text-sm text-[#B6DCD4] max-w-xl leading-relaxed">
               {topJob
                 ? `${topJob.company} • ${topJob.location} — ${topJob.salary}`
                 : 'Run a resume scan or quick-try stack to populate live enterprise salary and match benchmarks.'}
@@ -297,19 +298,19 @@ export default function Dashboard({ userProfile, jobMatches = [], onBack, user, 
           </div>
           <div className="flex items-center md:justify-end gap-6">
             <div className="text-left md:text-right">
-              <span className="block text-[10px] font-bold uppercase tracking-widest text-[#B3C0EB]">
+              <span className="block font-mono text-[10px] font-bold uppercase tracking-widest text-[#86BEB4]">
                 Role Match Score
               </span>
-              <span className="text-4xl sm:text-5xl font-extrabold tracking-tight chromatic-accent">
+              <span className="text-4xl sm:text-5xl font-extrabold tracking-tight kyc-score-display">
                 {topMatchPct}%
               </span>
             </div>
             <div className="h-12 w-px bg-white/15 hidden sm:block" />
             <div className="text-left md:text-right">
-              <span className="block text-[10px] font-bold uppercase tracking-widest text-[#B3C0EB]">
+              <span className="block font-mono text-[10px] font-bold uppercase tracking-widest text-[#86BEB4]">
                 Arena Proofs
               </span>
-              <span className="text-3xl sm:text-4xl font-extrabold text-white">
+              <span className="font-mono text-3xl sm:text-4xl font-extrabold text-white tabular-nums">
                 {verifiedSkills.length}
               </span>
             </div>
@@ -319,27 +320,27 @@ export default function Dashboard({ userProfile, jobMatches = [], onBack, user, 
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
         {/* Profile Card */}
-        <article className="lg:col-span-1 kyc-card kyc-card-interactive border border-[#DCE6FA] dark:border-[#2C3770] rounded-3xl p-7 sm:p-8 h-full">
-          <div className="w-12 h-12 rounded-2xl bg-[#EEF2FF] dark:bg-[#242D61] flex items-center justify-center text-[#5268FF] dark:text-[#9DB0FF] mb-6 border border-[#C7D4FF] dark:border-[#3D4B94]">
+        <article className="lg:col-span-1 kyc-card kyc-card-interactive border border-[#E3DFD3] dark:border-[#2A5E56] rounded-3xl p-7 sm:p-8 h-full">
+          <div className="w-12 h-12 rounded-2xl bg-[#E7F6F3] dark:bg-[#1F5149] flex items-center justify-center text-[#0F766E] dark:text-[#5EEAD4] mb-6 border border-[#BCE3DC] dark:border-[#35776D]">
             <Star className="w-6 h-6" />
           </div>
 
-          <h2 className="text-2xl font-bold text-[#2D325A] dark:text-[#F0F4FF] mb-2">Profile Overview</h2>
-          <p className="text-[#4F5783] dark:text-[#B3C0EB] leading-relaxed font-normal mb-6 text-sm sm:text-base">
+          <h2 className="font-display text-2xl font-bold text-[#123934] dark:text-[#F1FAF7] mb-2">Profile Overview</h2>
+          <p className="text-[#3B5B56] dark:text-[#B6DCD4] leading-relaxed font-normal mb-6 text-sm sm:text-base">
             {profile.summary || 'Your parsed resume summary appears here after local skill verification.'}
           </p>
 
-          <div className="space-y-4 border-t border-[#E6ECFC] dark:border-[#2C3770] pt-6">
+          <div className="space-y-4 border-t border-[#E3DFD3] dark:border-[#2A5E56] pt-6">
             <div>
-              <span className="block text-[10px] uppercase tracking-widest text-[#5A628A] dark:text-[#8A99CF] font-bold mb-1">
+              <span className="block font-mono text-[10px] uppercase tracking-widest text-[#55716C] dark:text-[#86BEB4] font-bold mb-1">
                 Experience Level
               </span>
-              <span className="text-[#2D325A] dark:text-[#F0F4FF] font-semibold">
+              <span className="text-[#123934] dark:text-[#F1FAF7] font-semibold">
                 {profile.experienceYears ? `${profile.experienceYears}+ Years` : 'Mid-Senior Level'}
               </span>
             </div>
             <div>
-              <span className="block text-[10px] uppercase tracking-widest text-[#5A628A] dark:text-[#8A99CF] font-bold mb-1">
+              <span className="block font-mono text-[10px] uppercase tracking-widest text-[#55716C] dark:text-[#86BEB4] font-bold mb-1">
                 Top Skills Extracted
               </span>
               <div className="flex flex-wrap gap-2 mt-2 max-h-[140px] overflow-y-auto pr-1 custom-scrollbar">
@@ -347,7 +348,7 @@ export default function Dashboard({ userProfile, jobMatches = [], onBack, user, 
                   profile.skills.map((skill, i) => (
                     <span
                       key={i}
-                      className="text-xs font-medium bg-[#F4F7FF] dark:bg-[#141A3B] text-[#2D325A] dark:text-[#F0F4FF] border border-[#DCE6FA] dark:border-[#2C3770] px-2.5 py-1 rounded-lg"
+                      className="text-xs font-medium bg-[#F0EDE4] dark:bg-[#173D38] text-[#123934] dark:text-[#F1FAF7] border border-[#E3DFD3] dark:border-[#2A5E56] px-2.5 py-1 rounded-lg"
                     >
                       {skill}
                     </span>
@@ -358,32 +359,32 @@ export default function Dashboard({ userProfile, jobMatches = [], onBack, user, 
         </article>
 
         {/* Skill Matrix Radar */}
-        <article className="lg:col-span-2 kyc-card kyc-card-interactive border border-[#DCE6FA] dark:border-[#2C3770] rounded-3xl p-7 sm:p-8 h-full flex flex-col md:flex-row items-center gap-8 relative overflow-hidden">
+        <article className="lg:col-span-2 kyc-card kyc-card-interactive border border-[#E3DFD3] dark:border-[#2A5E56] rounded-3xl p-7 sm:p-8 h-full flex flex-col md:flex-row items-center gap-8 relative overflow-hidden">
           <div className="flex-1 w-full relative z-10">
             <div className="flex items-center gap-3 mb-2">
-              <h2 className="text-2xl font-bold text-[#2D325A] dark:text-[#F0F4FF]">Spatial Skill Matrix</h2>
-              <span className="px-2 py-0.5 rounded text-[9px] font-bold tracking-widest uppercase bg-[#EEF2FF] dark:bg-[#242D61] text-[#5268FF] dark:text-[#9DB0FF] border border-[#C7D4FF] dark:border-[#3D4B94]">
+              <h2 className="font-display text-2xl font-bold text-[#123934] dark:text-[#F1FAF7]">Skill Competency Matrix</h2>
+              <span className="font-mono px-2 py-0.5 rounded text-[9px] font-bold tracking-widest uppercase bg-[#E7F6F3] dark:bg-[#1F5149] text-[#0F766E] dark:text-[#5EEAD4] border border-[#BCE3DC] dark:border-[#35776D]">
                 Live Data
               </span>
             </div>
-            <p className="text-[#4F5783] dark:text-[#B3C0EB] text-sm font-normal mb-8 max-w-sm">
+            <p className="text-[#3B5B56] dark:text-[#B6DCD4] text-sm font-normal mb-8 max-w-sm">
               Dimensional breakdown synchronized with your active profile and verified skills.
             </p>
 
             <div className="space-y-4">
               {primaryBars.map((dim) => (
                 <div key={dim.subject} className="flex items-center justify-between gap-4">
-                  <span className="text-xs sm:text-sm font-semibold text-[#4F5783] dark:text-[#B3C0EB] uppercase tracking-wider">
+                  <span className="text-xs sm:text-sm font-semibold text-[#3B5B56] dark:text-[#B6DCD4] uppercase tracking-wider">
                     {dim.subject}
                   </span>
                   <div className="flex items-center gap-3">
-                    <div className="w-32 sm:w-44 h-2 bg-[#EEF2FF] dark:bg-[#141A3B] rounded-full overflow-hidden border border-[#DCE6FA] dark:border-[#2C3770]">
+                    <div className="w-32 sm:w-44 h-2 bg-[#F0EDE4] dark:bg-[#153732] rounded-full overflow-hidden border border-[#E3DFD3] dark:border-[#2A5E56]">
                       <div
                         className={`h-full ${dim.barColor} rounded-full transition-[width] duration-700`}
                         style={{ width: `${dim.A}%` }}
                       ></div>
                     </div>
-                    <span className="text-xs font-bold text-[#2D325A] dark:text-[#F0F4FF] w-9 text-right">
+                    <span className="font-mono text-xs font-bold text-[#123934] dark:text-[#F1FAF7] w-9 text-right tabular-nums">
                       {dim.A}%
                     </span>
                   </div>
@@ -395,13 +396,19 @@ export default function Dashboard({ userProfile, jobMatches = [], onBack, user, 
           <div className="w-full md:w-[340px] h-[280px] relative z-10">
             <ResponsiveContainer width="100%" height="100%">
               <RadarChart cx="50%" cy="50%" outerRadius="70%" data={skillData}>
-                <PolarGrid stroke={isDarkMode ? 'rgba(157,176,255,0.22)' : 'rgba(82,104,255,0.18)'} />
+                <PolarGrid stroke={isDarkMode ? 'rgba(94,234,212,0.22)' : 'rgba(15,118,110,0.18)'} />
                 <PolarAngleAxis
                   dataKey="subject"
-                  tick={{ fill: isDarkMode ? '#D5E0FF' : '#4F5783', fontSize: 11, fontWeight: 500 }}
+                  tick={{ fill: isDarkMode ? '#B6DCD4' : '#3B5B56', fontSize: 11, fontWeight: 600 }}
                 />
                 <PolarRadiusAxis angle={30} domain={[0, 100]} tick={false} axisLine={false} />
-                <Radar name="Skills" dataKey="A" stroke="#5268FF" fill="#5268FF" fillOpacity={0.3} />
+                <Radar
+                  name="Skills"
+                  dataKey="A"
+                  stroke={isDarkMode ? '#2DD4BF' : '#0F766E'}
+                  fill={isDarkMode ? '#2DD4BF' : '#0D9488'}
+                  fillOpacity={0.28}
+                />
               </RadarChart>
             </ResponsiveContainer>
           </div>
@@ -410,15 +417,15 @@ export default function Dashboard({ userProfile, jobMatches = [], onBack, user, 
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Salary Trajectory Area Chart */}
-        <article className="kyc-card kyc-card-interactive border border-[#DCE6FA] dark:border-[#2C3770] rounded-3xl p-7 sm:p-8 relative w-full">
+        <article className="kyc-card kyc-card-interactive border border-[#E3DFD3] dark:border-[#2A5E56] rounded-3xl p-7 sm:p-8 relative w-full">
           <div className="flex items-center justify-between mb-8">
             <div>
-              <h2 className="text-xl font-bold text-[#2D325A] dark:text-[#F0F4FF] mb-1">Salary Trajectory</h2>
-              <p className="text-xs text-[#5A628A] dark:text-[#8A99CF] uppercase tracking-widest font-bold">
+              <h2 className="font-display text-xl font-bold text-[#123934] dark:text-[#F1FAF7] mb-1">Salary Trajectory</h2>
+              <p className="font-mono text-xs text-[#55716C] dark:text-[#86BEB4] uppercase tracking-widest font-bold">
                 Based on Matched Market Demand
               </p>
             </div>
-            <div className="w-10 h-10 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+            <div className="w-10 h-10 rounded-full bg-[#FEF3C7] dark:bg-[#3A3520] flex items-center justify-center text-[#B45309] dark:text-[#FBBF24] border border-[#FDE68A] dark:border-[#78652A]">
               <TrendingUp className="w-5 h-5" />
             </div>
           </div>
@@ -428,44 +435,44 @@ export default function Dashboard({ userProfile, jobMatches = [], onBack, user, 
               <AreaChart data={salaryData} margin={{ top: 5, right: 20, bottom: 5, left: 0 }}>
                 <defs>
                   <linearGradient id="kycSalaryFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#10B981" stopOpacity={0.32} />
-                    <stop offset="100%" stopColor="#10B981" stopOpacity={0.02} />
+                    <stop offset="0%" stopColor={isDarkMode ? '#2DD4BF' : '#0F766E'} stopOpacity={0.34} />
+                    <stop offset="100%" stopColor={isDarkMode ? '#2DD4BF' : '#0F766E'} stopOpacity={0.02} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid
                   strokeDasharray="3 3"
-                  stroke={isDarkMode ? 'rgba(157,176,255,0.12)' : 'rgba(45,50,90,0.08)'}
+                  stroke={isDarkMode ? 'rgba(94,234,212,0.14)' : 'rgba(18,57,52,0.09)'}
                   vertical={false}
                 />
                 <XAxis
                   dataKey="year"
-                  stroke={isDarkMode ? '#B3C0EB' : '#5A628A'}
-                  tick={{ fill: isDarkMode ? '#B3C0EB' : '#5A628A', fontSize: 12 }}
+                  stroke={isDarkMode ? '#B6DCD4' : '#55716C'}
+                  tick={{ fill: isDarkMode ? '#B6DCD4' : '#55716C', fontSize: 12 }}
                   dy={10}
                   axisLine={false}
                   tickLine={false}
                 />
                 <YAxis
-                  stroke={isDarkMode ? '#B3C0EB' : '#5A628A'}
-                  tick={{ fill: isDarkMode ? '#B3C0EB' : '#5A628A', fontSize: 12 }}
+                  stroke={isDarkMode ? '#B6DCD4' : '#55716C'}
+                  tick={{ fill: isDarkMode ? '#B6DCD4' : '#55716C', fontSize: 12 }}
                   tickFormatter={(value) => `$${Math.round(value / 1000)}k`}
                   axisLine={false}
                   tickLine={false}
                 />
                 <RechartsTooltip
                   contentStyle={{
-                    backgroundColor: isDarkMode ? '#1B224B' : '#FFFFFF',
-                    borderColor: isDarkMode ? '#3D4B94' : '#DCE6FA',
+                    backgroundColor: isDarkMode ? '#183A35' : '#FFFEFA',
+                    borderColor: isDarkMode ? '#35776D' : '#E3DFD3',
                     borderRadius: '12px',
-                    boxShadow: isDarkMode ? '0 10px 25px rgba(18,23,53,0.6)' : '0 10px 25px rgba(45,50,90,0.12)',
+                    boxShadow: isDarkMode ? '0 10px 25px rgba(14,38,35,0.65)' : '0 10px 25px rgba(18,57,52,0.12)',
                   }}
                   labelStyle={{
-                    color: isDarkMode ? '#B3C0EB' : '#5A628A',
+                    color: isDarkMode ? '#B6DCD4' : '#55716C',
                     fontSize: '11px',
                     fontWeight: 600,
                   }}
                   itemStyle={{
-                    color: isDarkMode ? '#F0F4FF' : '#2D325A',
+                    color: isDarkMode ? '#F1FAF7' : '#123934',
                     fontWeight: 'bold',
                   }}
                   formatter={(value) => [`$${Number(value).toLocaleString()}`, 'Projected Comp']}
@@ -473,10 +480,15 @@ export default function Dashboard({ userProfile, jobMatches = [], onBack, user, 
                 <Area
                   type="monotone"
                   dataKey="expected"
-                  stroke="#10B981"
+                  stroke={isDarkMode ? '#2DD4BF' : '#0F766E'}
                   strokeWidth={3.5}
                   fill="url(#kycSalaryFill)"
-                  dot={{ r: 5, fill: '#10B981', stroke: isDarkMode ? '#1B224B' : '#FFFFFF', strokeWidth: 2 }}
+                  dot={{
+                    r: 5,
+                    fill: isDarkMode ? '#2DD4BF' : '#0F766E',
+                    stroke: isDarkMode ? '#183A35' : '#FFFEFA',
+                    strokeWidth: 2,
+                  }}
                   activeDot={{ r: 7 }}
                 />
               </AreaChart>
@@ -485,15 +497,15 @@ export default function Dashboard({ userProfile, jobMatches = [], onBack, user, 
         </article>
 
         {/* Proof of Work Matrix */}
-        <article className="kyc-card kyc-card-interactive border border-[#DCE6FA] dark:border-[#2C3770] rounded-3xl p-7 sm:p-8 relative overflow-hidden h-full w-full">
+        <article className="kyc-card kyc-card-interactive border border-[#E3DFD3] dark:border-[#2A5E56] rounded-3xl p-7 sm:p-8 relative overflow-hidden h-full w-full">
           <div className="flex items-center justify-between mb-8 relative z-10">
             <div>
-              <h2 className="text-xl font-bold text-[#2D325A] dark:text-[#F0F4FF] mb-1">Proof of Work Matrix</h2>
-              <p className="text-xs text-[#5A628A] dark:text-[#8A99CF] uppercase tracking-widest font-bold">
+              <h2 className="font-display text-xl font-bold text-[#123934] dark:text-[#F1FAF7] mb-1">Proof of Work Matrix</h2>
+              <p className="font-mono text-xs text-[#55716C] dark:text-[#86BEB4] uppercase tracking-widest font-bold">
                 Verified Skills
               </p>
             </div>
-            <div className="w-10 h-10 rounded-full bg-[#EEF2FF] dark:bg-[#242D61] flex items-center justify-center text-[#5268FF] dark:text-[#9DB0FF] border border-[#C7D4FF] dark:border-[#3D4B94]">
+            <div className="w-10 h-10 rounded-full bg-[#E7F6F3] dark:bg-[#1F5149] flex items-center justify-center text-[#0F766E] dark:text-[#5EEAD4] border border-[#BCE3DC] dark:border-[#35776D]">
               <Award className="w-5 h-5" />
             </div>
           </div>
@@ -502,25 +514,25 @@ export default function Dashboard({ userProfile, jobMatches = [], onBack, user, 
             {verifiedSkills.map((skill, i) => (
               <div
                 key={`v-${i}`}
-                className="bg-[#F4F7FF] dark:bg-[#141A3B] border border-[#DCE6FA] dark:border-[#2C3770] rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3 hover:border-[#5268FF]/40 transition-colors"
+                className="bg-[#F0EDE4] dark:bg-[#173D38] border border-[#E3DFD3] dark:border-[#2A5E56] rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3 hover:border-[#0F766E]/40 transition-colors"
               >
                 <div className="flex items-center gap-3.5 min-w-0">
-                  <div className="w-11 h-11 shrink-0 rounded-xl bg-[#EEF2FF] dark:bg-[#242D61] border border-[#C7D4FF] dark:border-[#3D4B94] flex items-center justify-center text-[#5268FF] dark:text-[#9DB0FF]">
+                  <div className="w-11 h-11 shrink-0 rounded-xl bg-[#E7F6F3] dark:bg-[#1F5149] border border-[#BCE3DC] dark:border-[#35776D] flex items-center justify-center text-[#0F766E] dark:text-[#5EEAD4]">
                     <Code className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
-                    <h3 className="font-bold text-[#2D325A] dark:text-[#F0F4FF] text-base sm:text-lg truncate">
+                    <h3 className="font-bold text-[#123934] dark:text-[#F1FAF7] text-base sm:text-lg truncate">
                       {skill}
                     </h3>
-                    <p className="text-xs text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-widest mt-0.5 flex items-center gap-1">
-                      <Zap className="w-3 h-3 shrink-0" /> Verified via Arena
+                    <p className="font-mono text-xs text-[#0F766E] dark:text-[#5EEAD4] font-bold uppercase tracking-widest mt-0.5 flex items-center gap-1">
+                      <Zap className="w-3 h-3 shrink-0 text-[#D97706] dark:text-[#FBBF24]" /> Verified via Arena
                     </p>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => setViewingSkill(skill)}
-                  className="shrink-0 text-[#4F5783] dark:text-[#B3C0EB] hover:text-[#2D325A] dark:hover:text-white px-3.5 py-2 rounded-lg bg-white dark:bg-[#242D61] border border-[#DCE6FA] dark:border-[#3D4B94] transition-colors text-xs font-bold uppercase tracking-widest cursor-pointer min-h-[36px]"
+                  className="shrink-0 font-mono text-[#3B5B56] dark:text-[#B6DCD4] hover:text-[#123934] dark:hover:text-[#F1FAF7] px-3.5 py-2 rounded-lg bg-[#FFFEFA] dark:bg-[#20524A] border border-[#E3DFD3] dark:border-[#35776D] transition-colors text-xs font-bold uppercase tracking-widest cursor-pointer min-h-[36px]"
                 >
                   View
                 </button>
@@ -534,17 +546,17 @@ export default function Dashboard({ userProfile, jobMatches = [], onBack, user, 
                 .map((skill, i) => (
                   <div
                     key={`uv-${i}`}
-                    className="bg-[#F4F7FF]/75 dark:bg-[#141A3B]/75 border border-[#DCE6FA]/90 dark:border-[#2C3770] rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3 hover:border-[#5268FF]/40 transition-colors"
+                    className="bg-[#F0EDE4]/75 dark:bg-[#173D38]/75 border border-[#E3DFD3] dark:border-[#2A5E56] rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3 hover:border-[#0F766E]/40 transition-colors"
                   >
                     <div className="flex items-center gap-3.5 min-w-0">
-                      <div className="w-11 h-11 shrink-0 rounded-xl bg-[#EEF2FF] dark:bg-[#1E2654] border border-[#DCE6FA] dark:border-[#2C3770] flex items-center justify-center text-[#5A628A] dark:text-[#8A99CF]">
+                      <div className="w-11 h-11 shrink-0 rounded-xl bg-[#FFFEFA] dark:bg-[#153732] border border-[#E3DFD3] dark:border-[#2A5E56] flex items-center justify-center text-[#55716C] dark:text-[#86BEB4]">
                         <Briefcase className="w-5 h-5" />
                       </div>
                       <div className="min-w-0">
-                        <h3 className="font-bold text-[#2D325A] dark:text-[#F0F4FF] text-base sm:text-lg truncate">
+                        <h3 className="font-bold text-[#123934] dark:text-[#F1FAF7] text-base sm:text-lg truncate">
                           {skill}
                         </h3>
-                        <p className="text-xs text-[#5A628A] dark:text-[#8A99CF] font-bold uppercase tracking-widest mt-0.5">
+                        <p className="font-mono text-xs text-[#55716C] dark:text-[#86BEB4] font-bold uppercase tracking-widest mt-0.5">
                           Unverified
                         </p>
                       </div>
@@ -552,7 +564,7 @@ export default function Dashboard({ userProfile, jobMatches = [], onBack, user, 
                     <button
                       type="button"
                       onClick={() => setTestingSkill(skill)}
-                      className="shrink-0 text-[#5268FF] dark:text-[#9DB0FF] hover:text-white px-4 py-2 rounded-lg bg-[#EEF2FF] dark:bg-[#242D61] hover:bg-[#5268FF] dark:hover:bg-[#5268FF] border border-[#C7D4FF] dark:border-[#3D4B94] transition-colors text-xs font-bold uppercase tracking-widest cursor-pointer min-h-[36px]"
+                      className="shrink-0 font-mono text-[#0F766E] dark:text-[#5EEAD4] hover:text-white px-4 py-2 rounded-lg bg-[#E7F6F3] dark:bg-[#1F5149] hover:bg-[#0F766E] dark:hover:bg-[#0F766E] border border-[#BCE3DC] dark:border-[#35776D] transition-colors text-xs font-bold uppercase tracking-widest cursor-pointer min-h-[36px]"
                     >
                       Take Test
                     </button>

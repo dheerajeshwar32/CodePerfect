@@ -208,7 +208,7 @@ function App() {
 
   if (!isAuthLoaded) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F6F8FC] dark:bg-[#121735] text-[#2D325A] dark:text-[#F0F4FF]">
+      <div className="min-h-screen flex items-center justify-center bg-[#F7F5F0] dark:bg-[#12312D] text-[#123934] dark:text-[#F1FAF7]">
         Loading...
       </div>
     );
@@ -221,15 +221,15 @@ function App() {
   return (
     <div
       className={`min-h-screen flex flex-col relative overflow-x-hidden w-full max-w-[100vw] box-border transition-colors duration-300 ${
-        isDarkMode ? 'dark bg-[#121735] text-[#F0F4FF]' : 'bg-[#F6F8FC] text-[#2D325A]'
+        isDarkMode ? 'dark bg-[#12312D] text-[#F1FAF7]' : 'bg-[#F7F5F0] text-[#123934]'
       } ${isLandingView ? '' : 'pb-24 md:pb-10'}`}
     >
       {/* Top Navbar */}
       <header
-        className={`sticky top-0 z-40 w-full h-16 px-4 sm:px-8 flex items-center justify-between gap-2 transition-colors duration-300 ${
+        className={`sticky top-0 z-40 w-full min-h-16 px-4 sm:px-8 flex items-center justify-between gap-2 transition-colors duration-300 ${
           isLandingView
             ? 'bg-transparent border-b border-transparent'
-            : 'bg-white/80 dark:bg-[#161D42]/80 backdrop-blur-2xl border-b border-[#DCE6FA] dark:border-[#2C3770] shadow-[0_4px_24px_-8px_rgba(45,50,90,0.06)] dark:shadow-[0_4px_24px_-8px_rgba(18,23,53,0.4)]'
+            : 'bg-[#FFFEFA]/85 dark:bg-[#153732]/85 backdrop-blur-2xl border-b border-[#E3DFD3] dark:border-[#2A5E56] shadow-[0_4px_24px_-8px_rgba(18,57,52,0.08)] dark:shadow-[0_4px_24px_-8px_rgba(14,38,35,0.45)]'
         }`}
       >
         {/* Authentic Multi-Color KYC Logo */}
@@ -247,15 +247,18 @@ function App() {
 
         {/* Navigation Tabs (Authenticated or Guest) */}
         {!isLandingView && (
-          <nav className="hidden md:flex items-center gap-2 mr-auto ml-8 bg-[#F1F5FF] dark:bg-[#141A3B] p-1 rounded-full border border-[#DCE6FA] dark:border-[#2C3770]" aria-label="Primary navigation">
+          <nav
+            className="hidden md:flex items-center gap-1.5 mr-auto ml-8 bg-[#F0EDE4] dark:bg-[#173D38] p-1 rounded-full border border-[#E3DFD3] dark:border-[#2A5E56]"
+            aria-label="Primary navigation"
+          >
             <button
               type="button"
               onClick={() => setCurrentScreen(jobMatches.length > 0 ? 'results' : 'input')}
               aria-current={currentScreen !== 'dashboard' ? 'page' : undefined}
               className={`text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full transition-all cursor-pointer ${
                 currentScreen !== 'dashboard'
-                  ? 'bg-white dark:bg-[#242D61] text-[#5268FF] dark:text-[#9DB0FF] shadow-xs border border-[#DCE6FA] dark:border-[#3D4B94]'
-                  : 'text-[#5A628A] dark:text-[#B3C0EB] hover:text-[#2D325A] dark:hover:text-white'
+                  ? 'bg-white dark:bg-[#20524A] text-[#0F766E] dark:text-[#5EEAD4] shadow-xs border border-[#BCE3DC] dark:border-[#35776D]'
+                  : 'text-[#3B5B56] dark:text-[#B6DCD4] hover:text-[#123934] dark:hover:text-[#F1FAF7]'
               }`}
             >
               Match
@@ -266,8 +269,8 @@ function App() {
               aria-current={currentScreen === 'dashboard' ? 'page' : undefined}
               className={`text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full transition-all flex items-center gap-2 cursor-pointer ${
                 currentScreen === 'dashboard'
-                  ? 'bg-white dark:bg-[#242D61] text-[#5268FF] dark:text-[#9DB0FF] shadow-xs border border-[#DCE6FA] dark:border-[#3D4B94]'
-                  : 'text-[#5A628A] dark:text-[#B3C0EB] hover:text-[#2D325A] dark:hover:text-white'
+                  ? 'bg-white dark:bg-[#20524A] text-[#0F766E] dark:text-[#5EEAD4] shadow-xs border border-[#BCE3DC] dark:border-[#35776D]'
+                  : 'text-[#3B5B56] dark:text-[#B6DCD4] hover:text-[#123934] dark:hover:text-[#F1FAF7]'
               }`}
             >
               Dashboard
@@ -279,20 +282,20 @@ function App() {
         {/* Header Right Actions */}
         <div className="flex items-center gap-2.5 sm:gap-4 ml-auto shrink-0">
           {!isLandingView && (
-            <div className="hidden sm:flex items-center gap-3 pr-4 border-r border-[#DCE6FA] dark:border-[#2C3770]">
+            <div className="hidden sm:flex items-center gap-3 pr-4 border-r border-[#E3DFD3] dark:border-[#2A5E56]">
               <img
                 src={user?.photoURL || 'https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&f=y'}
                 alt="Profile avatar"
-                className="w-8 h-8 rounded-full border border-[#DCE6FA] dark:border-[#3D4B94]"
+                className="w-8 h-8 rounded-full border border-[#E3DFD3] dark:border-[#35776D]"
               />
               <div className="flex flex-col">
-                <span className="text-xs font-bold text-[#2D325A] dark:text-[#F0F4FF] leading-tight max-w-[120px] truncate">
+                <span className="text-xs font-bold text-[#123934] dark:text-[#F1FAF7] leading-tight max-w-[120px] truncate">
                   {user ? user.displayName || user.email?.split('@')[0] || 'Authenticated User' : 'Guest Mode'}
                 </span>
                 <button
                   type="button"
                   onClick={handleSignOut}
-                  className="text-[10px] text-[#5A628A] dark:text-[#9DB0EB] hover:text-[#5268FF] text-left transition-colors font-semibold tracking-wide uppercase mt-0.5 cursor-pointer"
+                  className="text-[10px] text-[#3B5B56] dark:text-[#86BEB4] hover:text-[#0F766E] dark:hover:text-[#5EEAD4] text-left transition-colors font-semibold tracking-wide uppercase mt-0.5 cursor-pointer"
                 >
                   {user ? 'Sign Out' : 'Exit Guest'}
                 </button>
@@ -301,28 +304,28 @@ function App() {
           )}
 
           {/* Engine Status Pill */}
-          <div className="flex items-center gap-1.5 sm:gap-2 bg-white/95 dark:bg-[#1E2654] border border-[#DCE6FA] dark:border-[#334185] px-2.5 sm:px-3.5 py-1.5 rounded-full shadow-xs">
+          <div className="flex items-center gap-1.5 sm:gap-2 bg-[#FFFEFA]/95 dark:bg-[#183A35] border border-[#E3DFD3] dark:border-[#2A5E56] px-2.5 sm:px-3.5 py-1.5 rounded-full shadow-xs">
             <span className="relative flex h-2 w-2 shrink-0">
               <span
                 className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
                   engineStatus === 'ready'
-                    ? 'bg-[#5268FF]'
+                    ? 'bg-[#0F766E] dark:bg-[#2DD4BF]'
                     : engineStatus === 'offline'
-                    ? 'bg-emerald-500'
-                    : 'bg-amber-400'
+                    ? 'bg-[#D97706]'
+                    : 'bg-amber-500'
                 }`}
               ></span>
               <span
                 className={`relative inline-flex rounded-full h-2 w-2 ${
                   engineStatus === 'ready'
-                    ? 'bg-[#5268FF]'
+                    ? 'bg-[#0F766E] dark:bg-[#2DD4BF]'
                     : engineStatus === 'offline'
-                    ? 'bg-emerald-500'
-                    : 'bg-amber-400'
+                    ? 'bg-[#D97706]'
+                    : 'bg-amber-500'
                 }`}
               ></span>
             </span>
-            <span className="text-[9px] sm:text-[10px] font-bold text-[#2D325A] dark:text-[#E2E8FF] tracking-wider sm:tracking-widest uppercase whitespace-nowrap">
+            <span className="font-mono text-[9px] sm:text-[10px] font-semibold text-[#123934] dark:text-[#E2F5F0] tracking-wider uppercase whitespace-nowrap">
               {statusLabel}
             </span>
           </div>
@@ -331,19 +334,19 @@ function App() {
           <button
             type="button"
             onClick={() => setIsDarkMode(!isDarkMode)}
-            className="relative w-12 h-6.5 rounded-full bg-[#E3EAFA] dark:bg-[#242D61] border border-[#C7D4FF] dark:border-[#3D4B94] p-0.5 flex items-center cursor-pointer transition-colors focus:outline-none shrink-0"
+            className="relative w-12 h-6.5 rounded-full bg-[#ECE8DD] dark:bg-[#1D4640] border border-[#D4CFC0] dark:border-[#35776D] p-0.5 flex items-center cursor-pointer transition-colors focus:outline-none shrink-0"
             aria-label="Toggle color theme"
             aria-pressed={isDarkMode}
             title={isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
           >
             <span
               className={`w-5.5 h-5.5 rounded-full shadow-sm flex items-center justify-center transform transition-transform duration-300 ${
-                isDarkMode ? 'translate-x-0 bg-[#F0F4FF]' : 'translate-x-5.5 bg-[#2D325A]'
+                isDarkMode ? 'translate-x-0 bg-[#F1FAF7]' : 'translate-x-5.5 bg-[#123934]'
               }`}
               style={{ transitionTimingFunction: 'var(--spring-easing)' }}
             >
               {isDarkMode ? (
-                <Moon className="w-3 h-3 text-[#2D325A]" />
+                <Moon className="w-3 h-3 text-[#123934]" />
               ) : (
                 <Sun className="w-3 h-3 text-amber-300" />
               )}
@@ -356,14 +359,14 @@ function App() {
       {!isLandingView && (
         <nav
           aria-label="Mobile navigation"
-          className="fixed bottom-0 inset-x-0 z-40 flex md:hidden items-center justify-around bg-white/95 dark:bg-[#161D42]/95 backdrop-blur-2xl border-t border-[#DCE6FA] dark:border-[#2C3770] pb-[calc(0.5rem+env(safe-area-inset-bottom))] pt-1.5 px-2"
+          className="fixed bottom-0 inset-x-0 z-40 flex md:hidden items-center justify-around bg-[#FFFEFA]/95 dark:bg-[#153732]/95 backdrop-blur-2xl border-t border-[#E3DFD3] dark:border-[#2A5E56] pb-[calc(0.5rem+env(safe-area-inset-bottom))] pt-1.5 px-2"
         >
           <button
             type="button"
             onClick={() => setCurrentScreen(jobMatches.length > 0 ? 'results' : 'input')}
             aria-current={currentScreen !== 'dashboard' ? 'page' : undefined}
             className={`flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl min-h-[36px] cursor-pointer ${
-              currentScreen !== 'dashboard' ? 'text-[#5268FF] dark:text-[#9DB0FF]' : 'text-[#5A628A] dark:text-[#B3C0EB]'
+              currentScreen !== 'dashboard' ? 'text-[#0F766E] dark:text-[#5EEAD4]' : 'text-[#3B5B56] dark:text-[#B6DCD4]'
             }`}
           >
             <Compass className="w-5 h-5" />
@@ -374,7 +377,7 @@ function App() {
             onClick={handleOpenDashboard}
             aria-current={currentScreen === 'dashboard' ? 'page' : undefined}
             className={`flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl min-h-[36px] cursor-pointer ${
-              currentScreen === 'dashboard' ? 'text-[#5268FF] dark:text-[#9DB0FF]' : 'text-[#5A628A] dark:text-[#B3C0EB]'
+              currentScreen === 'dashboard' ? 'text-[#0F766E] dark:text-[#5EEAD4]' : 'text-[#3B5B56] dark:text-[#B6DCD4]'
             }`}
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
@@ -389,15 +392,15 @@ function App() {
           <button
             type="button"
             onClick={() => setIsDarkMode(!isDarkMode)}
-            className="flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl min-h-[36px] text-[#5A628A] dark:text-[#B3C0EB] cursor-pointer"
+            className="flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl min-h-[36px] text-[#3B5B56] dark:text-[#B6DCD4] cursor-pointer"
           >
-            {isDarkMode ? <Sun className="w-5 h-5 text-amber-300" /> : <Moon className="w-5 h-5 text-[#2D325A]" />}
+            {isDarkMode ? <Sun className="w-5 h-5 text-amber-300" /> : <Moon className="w-5 h-5 text-[#123934]" />}
             <span className="text-[10px] font-semibold">Theme</span>
           </button>
           <button
             type="button"
             onClick={handleSignOut}
-            className="flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl min-h-[36px] text-[#5A628A] dark:text-[#B3C0EB] hover:text-rose-500 cursor-pointer"
+            className="flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl min-h-[36px] text-[#3B5B56] dark:text-[#B6DCD4] hover:text-[#C2410C] dark:hover:text-amber-300 cursor-pointer"
           >
             <LogOut className="w-5 h-5" />
             <span className="text-[10px] font-semibold">{user ? 'Sign Out' : 'Exit'}</span>
@@ -417,8 +420,8 @@ function App() {
           <Suspense
             fallback={
               <div className="flex-grow flex flex-col items-center justify-center p-12">
-                <div className="w-10 h-10 border-2 border-[#DCE6FA] dark:border-[#2C3770] border-t-[#5268FF] rounded-full animate-spin mb-4"></div>
-                <span className="text-xs font-semibold text-[#5A628A] dark:text-[#B3C0EB] tracking-widest uppercase">
+                <div className="w-10 h-10 border-2 border-[#E3DFD3] dark:border-[#2A5E56] border-t-[#0F766E] dark:border-t-[#2DD4BF] rounded-full animate-spin mb-4"></div>
+                <span className="font-mono text-xs font-semibold text-[#3B5B56] dark:text-[#B6DCD4] tracking-widest uppercase">
                   Loading View...
                 </span>
               </div>

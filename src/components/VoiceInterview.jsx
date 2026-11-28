@@ -224,12 +224,12 @@ function VoiceInterviewContent({ onClose, jobTitle }) {
   };
 
   return (
-    <div className="bg-white dark:bg-[#1B224B] border border-[#DCE6FA] dark:border-[#334185] rounded-3xl p-6 sm:p-10 shadow-2xl flex flex-col items-center w-full max-h-[88dvh] overflow-y-auto custom-scrollbar relative isolate">
+    <div className="bg-[#FFFEFA] dark:bg-[#183A35] border border-[#E3DFD3] dark:border-[#2A5E56] rounded-3xl p-6 sm:p-10 shadow-2xl flex flex-col items-center w-full max-h-[88dvh] overflow-y-auto custom-scrollbar relative isolate">
       {/* Back Button */}
       <button
         type="button"
         onClick={onClose}
-        className="self-start flex items-center gap-1.5 text-xs font-semibold text-[#4F5783] dark:text-[#B3C0EB] hover:text-[#5268FF] dark:hover:text-white mb-6 transition-colors cursor-pointer min-h-[36px]"
+        className="self-start flex items-center gap-1.5 font-mono text-xs font-semibold text-[#3B5B56] dark:text-[#B6DCD4] hover:text-[#0F766E] dark:hover:text-[#5EEAD4] mb-6 transition-colors cursor-pointer min-h-[36px]"
       >
         ← Back to Dashboard
       </button>
@@ -238,22 +238,22 @@ function VoiceInterviewContent({ onClose, jobTitle }) {
       <div className="w-full flex justify-between items-center mb-8 gap-3">
         <div className="flex items-center gap-3">
           <span className="relative flex h-3 w-3">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#059669] opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-3 w-3 bg-[#059669]"></span>
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0F766E] dark:bg-[#2DD4BF] opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-3 w-3 bg-[#0F766E] dark:bg-[#2DD4BF]"></span>
           </span>
-          <span className="text-emerald-600 dark:text-emerald-400 font-mono text-xs sm:text-sm uppercase tracking-widest font-semibold">
+          <span className="text-[#0F766E] dark:text-[#5EEAD4] font-mono text-xs sm:text-sm uppercase tracking-widest font-semibold">
             Live Session
           </span>
         </div>
-        <div className="text-[#4F5783] dark:text-[#B3C0EB] font-mono text-lg sm:text-xl tracking-widest">
+        <div className="text-[#3B5B56] dark:text-[#B6DCD4] font-mono text-lg sm:text-xl tracking-widest tabular-nums">
           {formatTime(timer)}
         </div>
       </div>
 
-      {/* Liquid AI Orb */}
+      {/* Liquid AI Sphere */}
       <div className="relative mb-8 flex items-center justify-center">
         <div
-          className="absolute w-40 h-40 rounded-full border border-[#5268FF]/25 dark:border-[#9DB0FF]/25 kyc-orbit-slow pointer-events-none"
+          className="absolute w-40 h-40 rounded-full border border-[#0F766E]/25 dark:border-[#5EEAD4]/25 kyc-orbit-slow pointer-events-none"
           aria-hidden="true"
         />
         <div
@@ -261,8 +261,8 @@ function VoiceInterviewContent({ onClose, jobTitle }) {
             !isListening ? 'scale-105' : 'scale-100'
           }`}
           style={{
-            background: 'radial-gradient(circle at 35% 30%, #FFFFFF 0%, #7C9BFF 28%, #5268FF 62%, #2D325A 100%)',
-            boxShadow: '0 0 48px rgba(82,104,255,0.45), inset 0 2px 12px rgba(255,255,255,0.65)',
+            background: 'radial-gradient(circle at 34% 28%, #FFFFFF 0%, #5EEAD4 26%, #0D9488 62%, #133E39 100%)',
+            boxShadow: '0 0 48px rgba(20,184,166,0.42), inset 0 2px 12px rgba(255,255,255,0.65)',
           }}
         >
           {!isListening && hasStarted && (
@@ -284,7 +284,7 @@ function VoiceInterviewContent({ onClose, jobTitle }) {
           )}
 
           {isListening && (
-            <div className="absolute inset-0 rounded-full border-4 border-[#10B981] border-t-transparent animate-spin opacity-65"></div>
+            <div className="absolute inset-0 rounded-full border-4 border-[#FBBF24] border-t-transparent animate-spin opacity-75"></div>
           )}
         </div>
       </div>
@@ -292,15 +292,15 @@ function VoiceInterviewContent({ onClose, jobTitle }) {
       {/* Subtitles */}
       <div className="min-h-24 flex flex-col items-center justify-center mb-6 w-full px-2">
         {!isListening ? (
-          <p className="text-base sm:text-lg font-semibold text-[#2D325A] dark:text-[#F0F4FF] text-center leading-relaxed">
+          <p className="text-base sm:text-lg font-semibold text-[#123934] dark:text-[#F1FAF7] text-center leading-relaxed">
             &ldquo;{transcript}&rdquo;
           </p>
         ) : (
           <div className="w-full">
-            <p className="text-xs sm:text-sm text-emerald-600 dark:text-emerald-400 font-mono mb-2 text-center uppercase tracking-widest font-semibold">
+            <p className="text-xs sm:text-sm text-[#0F766E] dark:text-[#5EEAD4] font-mono mb-2 text-center uppercase tracking-widest font-semibold">
               You are speaking...
             </p>
-            <p className="text-base sm:text-lg font-semibold text-[#2D325A] dark:text-[#F0F4FF]/95 text-center leading-relaxed">
+            <p className="text-base sm:text-lg font-semibold text-[#123934] dark:text-[#F1FAF7]/95 text-center leading-relaxed">
               {userSpeech || '...'}
             </p>
           </div>
@@ -315,7 +315,7 @@ function VoiceInterviewContent({ onClose, jobTitle }) {
             value={typedAnswer}
             onChange={(e) => setTypedAnswer(e.target.value)}
             placeholder="Type your interview answer here..."
-            className="w-full p-3.5 rounded-2xl bg-[#F4F7FF] dark:bg-[#141A3B] border border-[#DCE6FA] dark:border-[#334185] text-[#2D325A] dark:text-[#F0F4FF] placeholder-[#747EA8] dark:placeholder-[#8A99CF] text-base md:text-sm focus:outline-none focus:border-[#5268FF] resize-none"
+            className="w-full p-3.5 rounded-2xl bg-[#F0EDE4] dark:bg-[#153732] border border-[#E3DFD3] dark:border-[#2A5E56] text-[#123934] dark:text-[#F1FAF7] placeholder-[#6B8681] dark:placeholder-[#86BEB4] text-base md:text-sm focus:outline-none focus:border-[#0F766E] dark:focus:border-[#2DD4BF] resize-none"
           />
         </div>
       )}
@@ -327,7 +327,7 @@ function VoiceInterviewContent({ onClose, jobTitle }) {
             type="button"
             autoFocus
             onClick={handleStart}
-            className="kyc-cta-gradient hover:brightness-105 text-white font-semibold py-3.5 px-8 rounded-full text-base sm:text-lg shadow-[0_8px_24px_rgba(82,104,255,0.38)] transition-transform active:scale-[0.98] tracking-wide cursor-pointer"
+            className="kyc-cta-gradient hover:brightness-105 text-white font-semibold py-3.5 px-8 rounded-full text-base sm:text-lg shadow-[0_8px_24px_rgba(15,118,110,0.34)] transition-transform active:scale-[0.98] tracking-wide cursor-pointer"
           >
             Start Interview
           </button>
@@ -338,8 +338,8 @@ function VoiceInterviewContent({ onClose, jobTitle }) {
               onClick={handleToggleMic}
               className={`w-14 h-14 rounded-full flex items-center justify-center border transition-colors cursor-pointer ${
                 isListening
-                  ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-600 dark:text-emerald-400'
-                  : 'bg-[#EEF2FF] dark:bg-[#242D61] border-[#C7D4FF] dark:border-[#3D4B94] text-[#4F5783] dark:text-[#B3C0EB]'
+                  ? 'bg-emerald-500/15 border-emerald-500/50 text-[#0F766E] dark:text-[#5EEAD4]'
+                  : 'bg-[#F0EDE4] dark:bg-[#1D4640] border-[#E3DFD3] dark:border-[#35776D] text-[#3B5B56] dark:text-[#B6DCD4]'
               }`}
               title={isListening ? 'Mute Microphone' : 'Unmute Microphone'}
               aria-label={isListening ? 'Mute Microphone' : 'Unmute Microphone'}
@@ -352,7 +352,7 @@ function VoiceInterviewContent({ onClose, jobTitle }) {
         <button
           type="button"
           onClick={onClose}
-          className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 flex items-center justify-center text-rose-600 dark:text-rose-400 transition-colors active:scale-95 cursor-pointer"
+          className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 flex items-center justify-center text-rose-700 dark:text-rose-300 transition-colors active:scale-95 cursor-pointer"
           title="End Interview"
           aria-label="End Interview"
         >
