@@ -94,7 +94,7 @@ function MatchRing({ score, isTop }) {
           r={radius}
           fill="none"
           strokeWidth="4"
-          className={isTop ? 'stroke-white/20' : 'stroke-[#E3DFD3] dark:stroke-[#2A5E56]'}
+          className={isTop ? 'stroke-white/20' : 'stroke-[#E8DCE3] dark:stroke-[#4E3266]'}
         />
         <circle
           cx="24"
@@ -105,13 +105,13 @@ function MatchRing({ score, isTop }) {
           strokeLinecap="round"
           strokeDasharray={circumference}
           strokeDashoffset={dashOffset}
-          stroke={isTop ? '#FBBF24' : '#0F766E'}
-          className={`transition-[stroke-dashoffset] duration-700 ${isTop ? '' : 'dark:stroke-[#2DD4BF]'}`}
+          stroke={isTop ? '#FBBF24' : '#BE123C'}
+          className={`transition-[stroke-dashoffset] duration-700 ${isTop ? '' : 'dark:stroke-[#FB7185]'}`}
         />
       </svg>
       <span
         className={`absolute font-mono text-xs font-extrabold tracking-tight tabular-nums ${
-          isTop ? 'text-[#5EEAD4]' : 'text-[#0F766E] dark:text-[#5EEAD4]'
+          isTop ? 'text-[#FDE68A]' : 'text-[#BE123C] dark:text-[#FDA4AF]'
         }`}
       >
         {score}%
@@ -198,18 +198,18 @@ export default function JobResults({ matches = [], userSkills = '', onStartOver 
   return (
     <div className="relative min-h-[calc(100vh-80px)] w-full overflow-visible font-sans py-4 sm:py-8 animate-fade-in-up">
       <div className="relative max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 sm:mb-12 gap-6 border-b border-[#E3DFD3] dark:border-[#2A5E56] pb-8 sm:pb-10">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 sm:mb-12 gap-6 border-b border-[#E8DCE3] dark:border-[#4E3266] pb-8 sm:pb-10">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center justify-center px-4 py-1.5 mb-5 rounded-full bg-[#E7F6F3] dark:bg-[#1F5149] border border-[#BCE3DC] dark:border-[#35776D] text-[#0F766E] dark:text-[#5EEAD4]">
+            <div className="inline-flex items-center justify-center px-4 py-1.5 mb-5 rounded-full bg-[#FFF0F4] dark:bg-[#49223B] border border-[#F5C6D4] dark:border-[#7B3E5E] text-[#BE123C] dark:text-[#FDA4AF]">
               <Sparkles className="w-3.5 h-3.5 mr-2 text-[#D97706] dark:text-[#FBBF24]" />
               <span className="font-mono text-[10px] font-bold tracking-widest uppercase">
                 On-Device Vector Analysis Complete
               </span>
             </div>
-            <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#123934] dark:text-[#F1FAF7] tracking-tight mb-3">
+            <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#2B1729] dark:text-[#FDF8FA] tracking-tight mb-3">
               {t('title')}
             </h1>
-            <p className="text-[#3B5B56] dark:text-[#B6DCD4] font-normal text-base sm:text-lg leading-relaxed">
+            <p className="text-[#5E445A] dark:text-[#DFC9D8] font-normal text-base sm:text-lg leading-relaxed">
               {t('subtitle')}
             </p>
           </div>
@@ -217,9 +217,9 @@ export default function JobResults({ matches = [], userSkills = '', onStartOver 
           <div className="flex flex-col gap-2 w-full sm:w-auto min-w-[220px]">
             <label
               htmlFor="jobLanguageSelect"
-              className="flex items-center gap-1.5 font-mono text-[10px] font-bold text-[#55716C] dark:text-[#86BEB4] uppercase tracking-widest ml-1"
+              className="flex items-center gap-1.5 font-mono text-[10px] font-bold text-[#7A5E75] dark:text-[#B291AA] uppercase tracking-widest ml-1"
             >
-              <Languages className="w-3.5 h-3.5 text-[#0F766E] dark:text-[#5EEAD4]" />
+              <Languages className="w-3.5 h-3.5 text-[#BE123C] dark:text-[#FDA4AF]" />
               <span>{t('language')}</span>
             </label>
             <div className="relative">
@@ -227,22 +227,22 @@ export default function JobResults({ matches = [], userSkills = '', onStartOver 
                 id="jobLanguageSelect"
                 value={language}
                 onChange={handleLanguageChange}
-                className="appearance-none w-full bg-[#FFFEFA] dark:bg-[#183A35] border border-[#E3DFD3] dark:border-[#2A5E56] text-[#123934] dark:text-[#F1FAF7] py-3 pl-5 pr-10 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#0F766E]/40 font-semibold text-base md:text-sm cursor-pointer shadow-xs"
+                className="appearance-none w-full bg-[#FFFDFB] dark:bg-[#311E42] border border-[#E8DCE3] dark:border-[#4E3266] text-[#2B1729] dark:text-[#FDF8FA] py-3 pl-5 pr-10 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#BE123C]/40 font-semibold text-base md:text-sm cursor-pointer shadow-xs"
               >
-                <option value="English" className="bg-[#FFFEFA] dark:bg-[#183A35] text-[#123934] dark:text-[#F1FAF7]">
+                <option value="English" className="bg-[#FFFDFB] dark:bg-[#311E42] text-[#2B1729] dark:text-[#FDF8FA]">
                   English
                 </option>
-                <option value="Telugu" className="bg-[#FFFEFA] dark:bg-[#183A35] text-[#123934] dark:text-[#F1FAF7]">
+                <option value="Telugu" className="bg-[#FFFDFB] dark:bg-[#311E42] text-[#2B1729] dark:text-[#FDF8FA]">
                   తెలుగు (Telugu)
                 </option>
-                <option value="Tamil" className="bg-[#FFFEFA] dark:bg-[#183A35] text-[#123934] dark:text-[#F1FAF7]">
+                <option value="Tamil" className="bg-[#FFFDFB] dark:bg-[#311E42] text-[#2B1729] dark:text-[#FDF8FA]">
                   தமிழ் (Tamil)
                 </option>
-                <option value="Hindi" className="bg-[#FFFEFA] dark:bg-[#183A35] text-[#123934] dark:text-[#F1FAF7]">
+                <option value="Hindi" className="bg-[#FFFDFB] dark:bg-[#311E42] text-[#2B1729] dark:text-[#FDF8FA]">
                   हिंदी (Hindi)
                 </option>
               </select>
-              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-[#55716C] dark:text-[#86BEB4]">
+              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-[#7A5E75] dark:text-[#B291AA]">
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
@@ -252,11 +252,11 @@ export default function JobResults({ matches = [], userSkills = '', onStartOver 
         </div>
 
         {sortedJobs.length === 0 ? (
-          <div className="kyc-card rounded-3xl border border-[#E3DFD3] dark:border-[#2A5E56] p-10 text-center max-w-xl mx-auto my-8">
-            <h2 className="font-display text-2xl font-bold text-[#123934] dark:text-[#F1FAF7] mb-2">
+          <div className="kyc-card rounded-3xl border border-[#E8DCE3] dark:border-[#4E3266] p-10 text-center max-w-xl mx-auto my-8">
+            <h2 className="font-display text-2xl font-bold text-[#2B1729] dark:text-[#FDF8FA] mb-2">
               No Matches Calculated Yet
             </h2>
-            <p className="text-[#3B5B56] dark:text-[#B6DCD4] text-sm mb-6">
+            <p className="text-[#5E445A] dark:text-[#DFC9D8] text-sm mb-6">
               Upload your resume or enter your technical skills to generate personalized career role matches.
             </p>
             <button
@@ -276,8 +276,8 @@ export default function JobResults({ matches = [], userSkills = '', onStartOver 
                   key={`${job.title}-${index}`}
                   className={`rounded-3xl p-7 sm:p-8 flex flex-col transition-all duration-300 ${
                     isTop
-                      ? 'kyc-spotlight-banner text-[#F1FAF7] border border-[#2DD4BF]/40 shadow-[0_22px_50px_-14px_rgba(18,57,52,0.45)] kyc-card-interactive'
-                      : 'kyc-card kyc-card-interactive border border-[#E3DFD3] dark:border-[#2A5E56]'
+                      ? 'kyc-spotlight-banner text-[#FDF8FA] border border-[#FB7185]/40 shadow-[0_22px_50px_-14px_rgba(43,23,41,0.5)] kyc-card-interactive'
+                      : 'kyc-card kyc-card-interactive border border-[#E8DCE3] dark:border-[#4E3266]'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-4 mb-6">
@@ -285,8 +285,8 @@ export default function JobResults({ matches = [], userSkills = '', onStartOver 
                       <span
                         className={`inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest font-bold px-3 py-1 rounded-full mb-3 ${
                           isTop
-                            ? 'bg-white/10 text-[#5EEAD4] border border-white/15'
-                            : 'bg-[#E7F6F3] dark:bg-[#1F5149] text-[#0F766E] dark:text-[#5EEAD4] border border-[#BCE3DC] dark:border-[#35776D]'
+                            ? 'bg-white/10 text-[#FDA4AF] border border-white/15'
+                            : 'bg-[#FFF0F4] dark:bg-[#49223B] text-[#BE123C] dark:text-[#FDA4AF] border border-[#F5C6D4] dark:border-[#7B3E5E]'
                         }`}
                       >
                         {isTop && <Sparkles className="w-3 h-3 text-[#FBBF24]" />}
@@ -294,7 +294,7 @@ export default function JobResults({ matches = [], userSkills = '', onStartOver 
                       </span>
                       <h2
                         className={`font-display text-xl sm:text-2xl font-bold leading-tight break-words ${
-                          isTop ? 'text-white' : 'text-[#123934] dark:text-[#F1FAF7]'
+                          isTop ? 'text-white' : 'text-[#2B1729] dark:text-[#FDF8FA]'
                         }`}
                       >
                         {getTranslatedTitle(job.title)}
@@ -306,17 +306,17 @@ export default function JobResults({ matches = [], userSkills = '', onStartOver 
                   {job.company && (
                     <div
                       className={`flex flex-col gap-3 mb-6 w-full border-t pt-4 ${
-                        isTop ? 'border-white/15' : 'border-[#E3DFD3] dark:border-[#2A5E56]'
+                        isTop ? 'border-white/15' : 'border-[#E8DCE3] dark:border-[#4E3266]'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2 text-sm">
                         <span
                           className={`font-semibold flex items-center gap-1.5 min-w-0 truncate ${
-                            isTop ? 'text-white' : 'text-[#123934] dark:text-[#F1FAF7]'
+                            isTop ? 'text-white' : 'text-[#2B1729] dark:text-[#FDF8FA]'
                           }`}
                         >
                           <svg
-                            className={`w-4 h-4 shrink-0 ${isTop ? 'text-[#5EEAD4]' : 'text-[#3B5B56] dark:text-[#86BEB4]'}`}
+                            className={`w-4 h-4 shrink-0 ${isTop ? 'text-[#FDA4AF]' : 'text-[#5E445A] dark:text-[#B291AA]'}`}
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24"
@@ -327,7 +327,7 @@ export default function JobResults({ matches = [], userSkills = '', onStartOver 
                         </span>
                         <span
                           className={`font-medium text-xs flex items-center gap-1 shrink-0 ${
-                            isTop ? 'text-[#B6DCD4]' : 'text-[#55716C] dark:text-[#B6DCD4]'
+                            isTop ? 'text-[#DFC9D8]' : 'text-[#7A5E75] dark:text-[#DFC9D8]'
                           }`}
                         >
                           <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -341,8 +341,8 @@ export default function JobResults({ matches = [], userSkills = '', onStartOver 
                         <span
                           className={`text-xs font-medium px-2.5 py-1 rounded-md border ${
                             isTop
-                              ? 'bg-white/10 border-white/15 text-[#E2F5F0]'
-                              : 'bg-[#F0EDE4] dark:bg-[#173D38] border-[#E3DFD3] dark:border-[#2A5E56] text-[#3B5B56] dark:text-[#B6DCD4]'
+                              ? 'bg-white/10 border-white/15 text-[#F5EAF2]'
+                              : 'bg-[#F5EFF2] dark:bg-[#261734] border-[#E8DCE3] dark:border-[#4E3266] text-[#5E445A] dark:text-[#DFC9D8]'
                           }`}
                         >
                           {job.level}
@@ -350,8 +350,8 @@ export default function JobResults({ matches = [], userSkills = '', onStartOver 
                         <span
                           className={`font-mono font-bold text-sm px-2.5 py-1 rounded-md border tabular-nums ${
                             isTop
-                              ? 'bg-emerald-400/15 text-emerald-200 border-emerald-400/30'
-                              : 'text-[#0F766E] dark:text-[#5EEAD4] bg-[#E7F6F3] dark:bg-[#1F5149] border-[#BCE3DC] dark:border-[#35776D]'
+                              ? 'bg-[#FBBF24]/15 text-[#FDE68A] border-[#FBBF24]/30'
+                              : 'text-[#B45309] dark:text-[#FBBF24] bg-[#FEF3C7] dark:bg-[#432E24] border-[#FDE68A] dark:border-[#7D5736]'
                           }`}
                         >
                           {job.salary}
@@ -364,14 +364,14 @@ export default function JobResults({ matches = [], userSkills = '', onStartOver 
                     <div className="flex justify-between items-center mb-2 gap-4 flex-wrap">
                       <span
                         className={`font-mono font-bold text-[10px] uppercase tracking-widest ${
-                          isTop ? 'text-[#B6DCD4]' : 'text-[#55716C] dark:text-[#86BEB4]'
+                          isTop ? 'text-[#DFC9D8]' : 'text-[#7A5E75] dark:text-[#B291AA]'
                         }`}
                       >
                         {t('reqs')}
                       </span>
                       <span
                         className={`font-mono font-bold text-sm tabular-nums ${
-                          isTop ? 'text-white' : 'text-[#123934] dark:text-[#F1FAF7]'
+                          isTop ? 'text-white' : 'text-[#2B1729] dark:text-[#FDF8FA]'
                         }`}
                       >
                         {job.matchPercentage}%
@@ -379,15 +379,11 @@ export default function JobResults({ matches = [], userSkills = '', onStartOver 
                     </div>
                     <div
                       className={`w-full rounded-full h-1.5 overflow-hidden ${
-                        isTop ? 'bg-white/15' : 'bg-[#F0EDE4] dark:bg-[#153732]'
+                        isTop ? 'bg-white/15' : 'bg-[#F5EFF2] dark:bg-[#261734]'
                       }`}
                     >
                       <div
-                        className={`h-full rounded-full transition-[width] duration-1000 ease-out ${
-                          isTop
-                            ? 'bg-gradient-to-r from-[#2DD4BF] to-[#FBBF24]'
-                            : 'bg-gradient-to-r from-[#0F766E] to-[#10B981] dark:from-[#2DD4BF] dark:to-[#34D399]'
-                        }`}
+                        className="bg-gradient-to-r from-[#E11D48] via-[#FB7185] to-[#FBBF24] h-full rounded-full transition-[width] duration-1000 ease-out"
                         style={{ width: `${job.matchPercentage}%` }}
                       ></div>
                     </div>
@@ -403,10 +399,10 @@ export default function JobResults({ matches = [], userSkills = '', onStartOver 
                             className={`text-xs font-semibold px-3 py-1.5 rounded-full border flex items-center gap-1.5 min-h-[32px] ${
                               isTop
                                 ? 'bg-white/12 text-white border-white/25'
-                                : 'bg-[#E7F6F3] dark:bg-[#1F5149] text-[#0F766E] dark:text-[#5EEAD4] border-[#BCE3DC] dark:border-[#35776D]'
+                                : 'bg-[#FFF0F4] dark:bg-[#49223B] text-[#BE123C] dark:text-[#FDA4AF] border-[#F5C6D4] dark:border-[#7B3E5E]'
                             }`}
                           >
-                            <Check className={`w-3.5 h-3.5 ${isTop ? 'text-[#5EEAD4]' : 'text-[#0F766E] dark:text-[#5EEAD4]'}`} />
+                            <Check className={`w-3.5 h-3.5 ${isTop ? 'text-[#FBBF24]' : 'text-[#BE123C] dark:text-[#FDA4AF]'}`} />
                             {skill}
                           </span>
                         );
@@ -418,8 +414,8 @@ export default function JobResults({ matches = [], userSkills = '', onStartOver 
                           onClick={() => generateRoadmap(skill, job.title)}
                           className={`text-xs font-semibold px-3 py-1.5 rounded-full border flex items-center gap-1.5 transition-all duration-200 cursor-pointer hover:-translate-y-0.5 min-h-[32px] ${
                             isTop
-                              ? 'bg-[#10332F]/80 text-[#FDE68A] border-[#FBBF24]/25 hover:bg-white/15 hover:text-white'
-                              : 'bg-[#FFFBEB] dark:bg-[#3A3520]/60 text-[#B45309] dark:text-[#FBBF24] border-[#FDE68A] dark:border-[#78652A] hover:bg-[#FEF3C7] dark:hover:bg-[#3A3520] hover:border-[#F59E0B]'
+                              ? 'bg-[#241332]/85 text-[#FDE68A] border-[#FBBF24]/25 hover:bg-white/15 hover:text-white'
+                              : 'bg-[#FEF3C7]/75 dark:bg-[#432E24]/70 text-[#B45309] dark:text-[#FBBF24] border-[#FDE68A] dark:border-[#7D5736] hover:bg-[#FEF3C7] dark:hover:bg-[#52372A] hover:border-[#F59E0B]'
                           }`}
                           title="Click to unlock personalized learning roadmap"
                         >
@@ -439,7 +435,7 @@ export default function JobResults({ matches = [], userSkills = '', onStartOver 
           <button
             type="button"
             onClick={onStartOver}
-            className="font-mono px-10 py-3.5 bg-[#FFFEFA] dark:bg-[#183A35] text-[#123934] dark:text-[#F1FAF7] border border-[#E3DFD3] dark:border-[#2A5E56] font-bold text-xs rounded-full hover:bg-[#E7F6F3] dark:hover:bg-[#1F5149] hover:border-[#0F766E]/40 transition-colors duration-300 active:scale-95 uppercase tracking-widest cursor-pointer shadow-xs min-h-[44px]"
+            className="font-mono px-10 py-3.5 bg-[#FFFDFB] dark:bg-[#311E42] text-[#2B1729] dark:text-[#FDF8FA] border border-[#E8DCE3] dark:border-[#4E3266] font-bold text-xs rounded-full hover:bg-[#FFF0F4] dark:hover:bg-[#49223B] hover:border-[#BE123C]/40 transition-colors duration-300 active:scale-95 uppercase tracking-widest cursor-pointer shadow-xs min-h-[44px]"
           >
             {t('button')}
           </button>
@@ -452,37 +448,37 @@ export default function JobResults({ matches = [], userSkills = '', onStartOver 
           className="w-full max-w-xl"
         >
           {roadmap && (
-            <div className="bg-[#FFFEFA] dark:bg-[#183A35] rounded-3xl border border-[#E3DFD3] dark:border-[#2A5E56] shadow-2xl w-full p-6 sm:p-10 relative">
+            <div className="bg-[#FFFDFB] dark:bg-[#311E42] rounded-3xl border border-[#E8DCE3] dark:border-[#4E3266] shadow-2xl w-full p-6 sm:p-10 relative">
               <button
                 type="button"
                 onClick={closeRoadmap}
                 autoFocus
                 aria-label="Close roadmap modal"
-                className="absolute top-5 right-5 text-[#55716C] dark:text-[#86BEB4] hover:text-[#123934] dark:hover:text-[#F1FAF7] transition-colors bg-[#F0EDE4] dark:bg-[#1D4640] p-2 rounded-full hover:bg-[#E7F6F3] dark:hover:bg-[#245951] active:scale-95 cursor-pointer min-h-[36px] min-w-[36px] flex items-center justify-center"
+                className="absolute top-5 right-5 text-[#7A5E75] dark:text-[#B291AA] hover:text-[#2B1729] dark:hover:text-[#FDF8FA] transition-colors bg-[#F5EFF2] dark:bg-[#3D2652] p-2 rounded-full hover:bg-[#FFF0F4] dark:hover:bg-[#49223B] active:scale-95 cursor-pointer min-h-[36px] min-w-[36px] flex items-center justify-center"
               >
                 <X className="w-5 h-5" />
               </button>
 
               <div className="mb-6 pr-10">
                 <div className="flex flex-wrap items-center gap-2 mb-3">
-                  <span className="inline-block font-mono px-3 py-1 bg-[#E7F6F3] dark:bg-[#1F5149] text-[#0F766E] dark:text-[#5EEAD4] text-[10px] font-bold uppercase tracking-widest rounded-md border border-[#BCE3DC] dark:border-[#35776D]">
+                  <span className="inline-block font-mono px-3 py-1 bg-[#FFF0F4] dark:bg-[#49223B] text-[#BE123C] dark:text-[#FDA4AF] text-[10px] font-bold uppercase tracking-widest rounded-md border border-[#F5C6D4] dark:border-[#7B3E5E]">
                     AI Coach
                   </span>
                   {roadmap.offlineFallback && (
-                    <span className="inline-block font-mono px-2.5 py-1 bg-[#F0EDE4] dark:bg-[#153732] text-[#3B5B56] dark:text-[#B6DCD4] text-[10px] font-semibold uppercase tracking-wider rounded-md border border-[#E3DFD3] dark:border-[#2A5E56]">
+                    <span className="inline-block font-mono px-2.5 py-1 bg-[#F5EFF2] dark:bg-[#261734] text-[#5E445A] dark:text-[#DFC9D8] text-[10px] font-semibold uppercase tracking-wider rounded-md border border-[#E8DCE3] dark:border-[#4E3266]">
                       Offline Roadmap
                     </span>
                   )}
                 </div>
-                <h1 id="roadmapModalTitle" className="font-display text-2xl sm:text-3xl font-bold text-[#123934] dark:text-[#F1FAF7] leading-tight">
+                <h1 id="roadmapModalTitle" className="font-display text-2xl sm:text-3xl font-bold text-[#2B1729] dark:text-[#FDF8FA] leading-tight">
                   Mastering {roadmap.skill}
                 </h1>
               </div>
 
               {roadmap.loading ? (
                 <div className="flex flex-col items-center justify-center py-14">
-                  <div className="w-10 h-10 border-2 border-[#E3DFD3] dark:border-[#2A5E56] border-t-[#0F766E] dark:border-t-[#2DD4BF] rounded-full animate-spin mb-4"></div>
-                  <p className="font-mono text-[#55716C] dark:text-[#86BEB4] text-xs font-semibold tracking-wider uppercase animate-pulse">
+                  <div className="w-10 h-10 border-2 border-[#E8DCE3] dark:border-[#4E3266] border-t-[#BE123C] dark:border-t-[#FB7185] rounded-full animate-spin mb-4"></div>
+                  <p className="font-mono text-[#7A5E75] dark:text-[#B291AA] text-xs font-semibold tracking-wider uppercase animate-pulse">
                     Generating personalized roadmap...
                   </p>
                 </div>
@@ -492,21 +488,21 @@ export default function JobResults({ matches = [], userSkills = '', onStartOver 
                     {roadmap.steps.map((step, idx) => (
                       <div
                         key={idx}
-                        className="flex gap-4 items-start p-4 sm:p-5 rounded-2xl bg-[#F0EDE4] dark:bg-[#153732] border border-[#E3DFD3] dark:border-[#2A5E56] transition-colors duration-300"
+                        className="flex gap-4 items-start p-4 sm:p-5 rounded-2xl bg-[#F5EFF2] dark:bg-[#261734] border border-[#E8DCE3] dark:border-[#4E3266] transition-colors duration-300"
                       >
-                        <div className="shrink-0 w-7 h-7 rounded-lg bg-[#E7F6F3] dark:bg-[#1F5149] text-[#0F766E] dark:text-[#5EEAD4] font-mono text-xs font-bold flex items-center justify-center border border-[#BCE3DC] dark:border-[#35776D]">
+                        <div className="shrink-0 w-7 h-7 rounded-lg bg-[#FFF0F4] dark:bg-[#49223B] text-[#BE123C] dark:text-[#FDA4AF] font-mono text-xs font-bold flex items-center justify-center border border-[#F5C6D4] dark:border-[#7B3E5E]">
                           {idx + 1}
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                            <h2 className="font-bold text-[#123934] dark:text-[#F1FAF7] text-sm">{step.title}</h2>
+                            <h2 className="font-bold text-[#2B1729] dark:text-[#FDF8FA] text-sm">{step.title}</h2>
                             {step.duration && (
-                              <span className="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#FFFEFA] dark:bg-[#183A35] text-[#3B5B56] dark:text-[#B6DCD4] border border-[#E3DFD3] dark:border-[#2A5E56]">
+                              <span className="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#FFFDFB] dark:bg-[#311E42] text-[#5E445A] dark:text-[#DFC9D8] border border-[#E8DCE3] dark:border-[#4E3266]">
                                 {step.duration}
                               </span>
                             )}
                           </div>
-                          <p className="text-[#3B5B56] dark:text-[#B6DCD4] text-xs leading-relaxed font-normal">
+                          <p className="text-[#5E445A] dark:text-[#DFC9D8] text-xs leading-relaxed font-normal">
                             {step.description}
                           </p>
                         </div>
