@@ -13,11 +13,19 @@ function GithubIcon({ className = 'w-4 h-4' }) {
 }
 
 const ROLE_PRESETS = [
-  { label: 'Frontend Architect', skills: 'React, TypeScript, Next.js, Tailwind CSS, GraphQL, UI/UX' },
+  { label: 'Frontend Architect', skills: 'React, TypeScript, Next.js, Tailwind CSS, Node.js, UI/UX' },
   { label: 'AI / ML Engineer', skills: 'Python, PyTorch, Transformers, LLMs, CUDA, Distributed Training' },
   { label: 'Cloud & DevOps', skills: 'Kubernetes, Docker, AWS, Terraform, CI/CD, Go' },
   { label: 'Systems / C++', skills: 'C++, Rust, Distributed Systems, Linux, PostgreSQL, Microservices' },
 ];
+
+const GITHUB_LANG_MAP = {
+  'Jupyter Notebook': 'Python',
+  HCL: 'Terraform',
+  Shell: 'Bash',
+  Dockerfile: 'Docker',
+  SCSS: 'CSS',
+};
 
 function sanitizeGithubUsername(raw) {
   return raw
@@ -84,7 +92,7 @@ export default function ProfileInput({ onNext, isModelReady, catalogSkills = [] 
         setStatusNote('Ready for Semantic Match');
       } else {
         const localProfile = buildProfileFromText(text, catalogSkills);
-        const extractedText = localProfile.skills.length > 0 ? localProfile.skills.join(', ') : text.trim();
+        const extractedText = localProfile.skills.join(', ');
         setSkills(extractedText);
         setParsedProfile(localProfile);
         setStatusNote('Parsed Locally Offline');
@@ -117,28 +125,46 @@ export default function ProfileInput({ onNext, isModelReady, catalogSkills = [] 
       if (!res.ok) throw new Error('Unable to reach GitHub right now. Check your connection.');
 
       const repos = await res.json();
-      const langs = {};
+      const skillScores = {};
+      let earliestMs = Infinity;
+
       if (Array.isArray(repos)) {
         repos.forEach((repo) => {
           if (repo.language) {
-            langs[repo.language] = (langs[repo.language] || 0) + 1;
+            const normalizedLang = GITHUB_LANG_MAP[repo.language] || repo.language;
+            skillScores[normalizedLang] = (skillScores[normalizedLang] || 0) + 2;
+          }
+          if (Array.isArray(repo.topics) && repo.topics.length > 0) {
+            const topicProfile = buildProfileFromText(repo.topics.join(', '), catalogSkills);
+            topicProfile.skills.forEach((matchedSkill) => {
+              skillScores[matchedSkill] = (skillScores[matchedSkill] || 0) + 1;
+            });
+          }
+          if (!repo.fork && repo.created_at) {
+            const t = Date.parse(repo.created_at);
+            if (!Number.isNaN(t) && t < earliestMs) earliestMs = t;
           }
         });
       }
 
-      const sortedLangs = Object.entries(langs)
+      const sortedSkills = Object.entries(skillScores)
         .sort((a, b) => b[1] - a[1])
-        .map((entry) => entry[0]);
+        .map((entry) => entry[0])
+        .slice(0, 12);
 
-      if (sortedLangs.length === 0) {
-        setInputError('No public repositories with detected programming languages were found.');
+      const estimatedYears = Number.isFinite(earliestMs)
+        ? Math.min(15, Math.max(1, Math.round((Date.now() - earliestMs) / (1000 * 60 * 60 * 24 * 365))))
+        : 3;
+
+      if (sortedSkills.length === 0) {
+        setInputError('No public repositories with detected programming languages or topics were found.');
       } else {
-        const foundSkills = sortedLangs.join(', ');
+        const foundSkills = sortedSkills.join(', ');
         setSkills(foundSkills);
         setParsedProfile({
-          skills: sortedLangs,
-          experienceYears: 3,
-          summary: `Verified via GitHub Proof-of-Work from @${cleanUser}. Top languages: ${foundSkills}`,
+          skills: sortedSkills,
+          experienceYears: estimatedYears,
+          summary: `Verified via GitHub Proof-of-Work from @${cleanUser}. Top stack signals: ${foundSkills}`,
         });
         setUploadedFileName(`github.com/${cleanUser}`);
         setStatusNote('Verified via GitHub');
@@ -170,7 +196,7 @@ export default function ProfileInput({ onNext, isModelReady, catalogSkills = [] 
   };
 
   const handleSubmit = () => {
-    if (!skills.trim() || isExtracting || !isModelReady) return;
+    if (!skills.trim() || isExtracting) return;
     let finalProfile = parsedProfile;
     if (finalProfile) {
       const editedTokens = skills
@@ -451,11 +477,11 @@ export default function ProfileInput({ onNext, isModelReady, catalogSkills = [] 
         <button
           type="button"
           onClick={handleSubmit}
-          disabled={!skills.trim() || isExtracting || !isModelReady}
+          disabled={!skills.trim() || isExtracting}
           className="group w-full relative flex items-center justify-center gap-3 kyc-cta-gradient hover:brightness-105 text-white font-semibold text-base sm:text-lg py-3.5 sm:py-4 rounded-2xl transition-all active:scale-[0.98] shadow-[0_10px_28px_rgba(190,18,60,0.3)] border-none disabled:opacity-55 disabled:cursor-not-allowed disabled:shadow-none cursor-pointer"
         >
           <span className="tracking-wide">
-            {isModelReady ? 'Find Matching Roles' : 'Preparing AI Engine...'}
+            {isModelReady ? 'Find Matching Roles' : 'Find Matching Roles (Instant Local)'}
           </span>
           <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
         </button>

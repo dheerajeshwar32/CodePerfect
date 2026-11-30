@@ -36,12 +36,21 @@ const SKILL_ALIASES = {
   'vue.js': ['vue\\.js', 'vuejs', 'vue'],
   'typescript': ['typescript', 'ts'],
   'javascript': ['javascript', 'js'],
+  'go': ['go', 'golang'],
   'kubernetes': ['kubernetes', 'k8s'],
   'postgresql': ['postgresql', 'postgres'],
   'ci/cd': ['ci/cd', 'ci-cd', 'cicd'],
   'ui/ux': ['ui/ux', 'ui', 'ux'],
+  'rest apis': ['rest apis', 'rest api', 'restful api', 'restful apis'],
+  'aws': ['aws', 'amazon web services'],
+  'aws iam': ['aws iam', 'iam'],
+  'gcp': ['gcp', 'google cloud', 'google cloud platform'],
+  'spring boot': ['spring boot', 'springboot'],
+  'design systems': ['design systems', 'design system'],
   'a/b testing': ['a/b testing', 'ab testing', 'split testing'],
   'machine learning': ['machine learning', 'ml'],
+  'nlp': ['nlp', 'natural language processing'],
+  'ai': ['ai', 'artificial intelligence'],
   'llms': ['llms', 'llm', 'large language models'],
 };
 
@@ -132,4 +141,42 @@ export function buildProfileFromText(rawText, catalogSkills = []) {
     experienceYears,
     summary,
   };
+}
+
+/**
+ * Selects up to `limit` distinct roles, prioritizing unique skill profiles first
+ * so seniority prefixes of the same role do not crowd out diverse matches.
+ */
+export function selectTopDiverseMatches(rankedJobs, limit = 9) {
+  const seenTitles = new Set();
+  const seenSkillSignatures = new Set();
+  const distinctJobs = [];
+
+  for (const job of rankedJobs) {
+    const title = job?.title;
+    if (!title || seenTitles.has(title)) continue;
+
+    const signature = (Array.isArray(job.skills) ? job.skills : [])
+      .map((s) => String(s).trim().toLowerCase())
+      .filter(Boolean)
+      .sort()
+      .join('|');
+
+    if (seenSkillSignatures.has(signature)) continue;
+
+    seenTitles.add(title);
+    seenSkillSignatures.add(signature);
+    distinctJobs.push(job);
+    if (distinctJobs.length >= limit) return distinctJobs;
+  }
+
+  for (const job of rankedJobs) {
+    const title = job?.title;
+    if (!title || seenTitles.has(title)) continue;
+    seenTitles.add(title);
+    distinctJobs.push(job);
+    if (distinctJobs.length >= limit) break;
+  }
+
+  return distinctJobs;
 }

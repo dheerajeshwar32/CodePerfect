@@ -187,6 +187,13 @@ html.dark .kyc-grid-bg {
   background: linear-gradient(135deg var(--in-oklab), #2D183D 0%, #3E214F 54%, #241332 100%);
 }
 
+html.dark .kyc-spotlight-banner {
+  background:
+    radial-gradient(85% 65% at 14% 12%, rgba(251, 113, 133, 0.22), transparent 65%),
+    radial-gradient(60% 60% at 90% 88%, rgba(251, 191, 36, 0.12), transparent 65%),
+    linear-gradient(135deg, #431B3E 0%, #55224E 52%, #2E153E 100%);
+}
+
 .kyc-score-display {
   font-family: var(--font-display);
   font-variant-numeric: tabular-nums;

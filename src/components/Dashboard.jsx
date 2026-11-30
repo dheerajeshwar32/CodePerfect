@@ -27,12 +27,22 @@ const DEFAULT_PROFILE = {
   skills: ['React', 'JavaScript', 'Problem Solving'],
 };
 
-export default function Dashboard({ userProfile, jobMatches = [], onBack, user, isDarkMode = false }) {
+export default function Dashboard({
+  userProfile,
+  jobMatches = [],
+  verifiedSkills: propVerifiedSkills,
+  onSkillVerified,
+  onBack,
+  user,
+  isDarkMode = false,
+}) {
   const [testingSkill, setTestingSkill] = useState(null);
   const [viewingSkill, setViewingSkill] = useState(null);
-  const [verifiedSkills, setVerifiedSkills] = useState(['React Developer']);
+  const [localVerifiedSkills, setLocalVerifiedSkills] = useState([]);
   const [showVoiceInterview, setShowVoiceInterview] = useState(false);
   const [showAICoach, setShowAICoach] = useState(false);
+
+  const verifiedSkills = Array.isArray(propVerifiedSkills) ? propVerifiedSkills : localVerifiedSkills;
 
   const profile = userProfile || DEFAULT_PROFILE;
   const hasMatches = Array.isArray(jobMatches) && jobMatches.length > 0;
@@ -46,14 +56,17 @@ export default function Dashboard({ userProfile, jobMatches = [], onBack, user, 
     return Math.max(75, Math.min(99, raw));
   }, [topJob]);
 
-  // Generate salary trajectory based on matched jobs or defaults
+  // Generate salary trajectory based on matched job range midpoints & current year
   const salaryData = useMemo(() => {
-    let baseSalary = 95000;
+    let baseSalary = 140000;
     if (hasMatches) {
       const salaries = jobMatches
         .map((j) => {
-          const match = j.salary?.match(/\$(\d+)[kK]/);
-          return match ? parseInt(match[1], 10) * 1000 : null;
+          const matches = [...String(j.salary || '').matchAll(/\$(\d+)[kK]/g)].map(
+            (m) => parseInt(m[1], 10) * 1000
+          );
+          if (matches.length === 0) return null;
+          return Math.round(matches.reduce((a, b) => a + b, 0) / matches.length);
         })
         .filter(Boolean);
       if (salaries.length > 0) {
@@ -61,12 +74,13 @@ export default function Dashboard({ userProfile, jobMatches = [], onBack, user, 
       }
     }
 
+    const currentYear = new Date().getFullYear();
     return [
-      { year: '2024', expected: Math.round(baseSalary * 0.9) },
-      { year: '2025', expected: baseSalary },
-      { year: '2026', expected: Math.round(baseSalary * 1.15) },
-      { year: '2027', expected: Math.round(baseSalary * 1.35) },
-      { year: '2028', expected: Math.round(baseSalary * 1.6) },
+      { year: String(currentYear - 1), expected: Math.round(baseSalary * 0.9) },
+      { year: String(currentYear), expected: baseSalary },
+      { year: String(currentYear + 1), expected: Math.round(baseSalary * 1.15) },
+      { year: String(currentYear + 2), expected: Math.round(baseSalary * 1.32) },
+      { year: String(currentYear + 3), expected: Math.round(baseSalary * 1.52) },
     ];
   }, [jobMatches, hasMatches]);
 
@@ -75,7 +89,7 @@ export default function Dashboard({ userProfile, jobMatches = [], onBack, user, 
     const skillsList = Array.isArray(profile.skills) ? profile.skills : [];
     const skillsBlob = skillsList.join(', ');
     const yrs = Math.min(15, Math.max(1, Number(profile.experienceYears) || 3));
-    const verifiedBonus = Math.min(18, (verifiedSkills.length - 1) * 6);
+    const verifiedBonus = Math.min(20, verifiedSkills.length * 6);
 
     const frontendKeywords = ['React', 'TypeScript', 'JavaScript', 'CSS', 'Tailwind CSS', 'Next.js', 'UI/UX', 'HTML'];
     const backendKeywords = ['Python', 'Node.js', 'Go', 'Java', 'C++', 'SQL', 'PostgreSQL', 'GraphQL'];
@@ -91,13 +105,13 @@ export default function Dashboard({ userProfile, jobMatches = [], onBack, user, 
     return [
       {
         subject: 'Frontend',
-        A: clamp(50 + feHits * 11 + (verifiedSkills.some((s) => /react|frontend/i.test(s)) ? 12 : 0)),
+        A: clamp(32 + feHits * 13 + (verifiedSkills.some((s) => /react|frontend|typescript|css|ui/i.test(s)) ? 10 : 0)),
         fullMark: 100,
         barColor: 'bg-[#BE123C] dark:bg-[#FB7185]',
       },
       {
         subject: 'Backend',
-        A: clamp(40 + beHits * 12 + yrs * 3),
+        A: clamp(34 + beHits * 12 + yrs * 3),
         fullMark: 100,
         barColor: 'bg-[#D97706] dark:bg-[#FBBF24]',
       },
@@ -109,7 +123,7 @@ export default function Dashboard({ userProfile, jobMatches = [], onBack, user, 
       },
       {
         subject: 'Soft Skills',
-        A: clamp(72 + Math.min(20, yrs * 3)),
+        A: clamp(68 + Math.min(22, yrs * 3)),
         fullMark: 100,
         barColor: 'bg-[#0284C7] dark:bg-[#38BDF8]',
       },
@@ -124,7 +138,11 @@ export default function Dashboard({ userProfile, jobMatches = [], onBack, user, 
 
   const handleTestComplete = () => {
     if (testingSkill) {
-      setVerifiedSkills((prev) => (prev.includes(testingSkill) ? prev : [...prev, testingSkill]));
+      if (onSkillVerified) {
+        onSkillVerified(testingSkill);
+      } else {
+        setLocalVerifiedSkills((prev) => (prev.includes(testingSkill) ? prev : [...prev, testingSkill]));
+      }
       setTestingSkill(null);
     }
   };
@@ -158,7 +176,7 @@ export default function Dashboard({ userProfile, jobMatches = [], onBack, user, 
     );
   }
 
-  const primaryBars = [skillData[0], skillData[2], skillData[4]];
+  const primaryBars = skillData;
 
   return (
     <div className="flex-grow w-full max-w-7xl mx-auto flex flex-col pt-2 sm:pt-6 relative animate-fade-in-up">
@@ -514,6 +532,11 @@ export default function Dashboard({ userProfile, jobMatches = [], onBack, user, 
           </div>
 
           <div className="space-y-4 relative z-10">
+            {verifiedSkills.length === 0 && (
+              <p className="text-xs font-medium text-[#5E445A] dark:text-[#DFC9D8] bg-[#F5EFF2] dark:bg-[#261734] border border-dashed border-[#E8DCE3] dark:border-[#4E3266] rounded-2xl px-4 py-3">
+                Pass a sandboxed Code Arena challenge below to unlock verified proof badges on your profile.
+              </p>
+            )}
             {verifiedSkills.map((skill, i) => (
               <div
                 key={`v-${i}`}

@@ -196,11 +196,11 @@ export default function JobResults({ matches = [], userSkills = '', onStartOver 
   }, [matches, userSkills]);
 
   return (
-    <div className="relative min-h-[calc(100vh-80px)] w-full overflow-visible font-sans py-4 sm:py-8 animate-fade-in-up">
+    <div className="relative min-h-[calc(100vh-80px)] w-full overflow-visible font-sans py-2 sm:py-5 animate-fade-in-up">
       <div className="relative max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 sm:mb-12 gap-6 border-b border-[#E8DCE3] dark:border-[#4E3266] pb-8 sm:pb-10">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 sm:mb-8 gap-5 border-b border-[#E8DCE3] dark:border-[#4E3266] pb-6 sm:pb-7">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center justify-center px-4 py-1.5 mb-5 rounded-full bg-[#FFF0F4] dark:bg-[#49223B] border border-[#F5C6D4] dark:border-[#7B3E5E] text-[#BE123C] dark:text-[#FDA4AF]">
+            <div className="inline-flex items-center justify-center px-4 py-1.5 mb-3.5 rounded-full bg-[#FFF0F4] dark:bg-[#49223B] border border-[#F5C6D4] dark:border-[#7B3E5E] text-[#BE123C] dark:text-[#FDA4AF]">
               <Sparkles className="w-3.5 h-3.5 mr-2 text-[#D97706] dark:text-[#FBBF24]" />
               <span className="font-mono text-[10px] font-bold tracking-widest uppercase">
                 On-Device Vector Analysis Complete
@@ -274,13 +274,13 @@ export default function JobResults({ matches = [], userSkills = '', onStartOver 
               return (
                 <article
                   key={`${job.title}-${index}`}
-                  className={`rounded-3xl p-7 sm:p-8 flex flex-col transition-all duration-300 ${
+                  className={`rounded-3xl p-6 sm:p-7 flex flex-col transition-all duration-300 ${
                     isTop
-                      ? 'kyc-spotlight-banner text-[#FDF8FA] border border-[#FB7185]/40 shadow-[0_22px_50px_-14px_rgba(43,23,41,0.5)] kyc-card-interactive'
+                      ? 'kyc-spotlight-banner text-[#FDF8FA] border border-[#FB7185]/40 dark:border-[#FB7185]/55 shadow-[0_22px_50px_-14px_rgba(43,23,41,0.5)] kyc-card-interactive'
                       : 'kyc-card kyc-card-interactive border border-[#E8DCE3] dark:border-[#4E3266]'
                   }`}
                 >
-                  <div className="flex items-start justify-between gap-4 mb-6">
+                  <div className="flex items-start justify-between gap-4 mb-4 sm:mb-5">
                     <div className="min-w-0">
                       <span
                         className={`inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest font-bold px-3 py-1 rounded-full mb-3 ${
@@ -305,7 +305,7 @@ export default function JobResults({ matches = [], userSkills = '', onStartOver 
 
                   {job.company && (
                     <div
-                      className={`flex flex-col gap-3 mb-6 w-full border-t pt-4 ${
+                      className={`flex flex-col gap-2.5 mb-4 sm:mb-5 w-full border-t pt-4 ${
                         isTop ? 'border-white/15' : 'border-[#E8DCE3] dark:border-[#4E3266]'
                       }`}
                     >
@@ -360,7 +360,7 @@ export default function JobResults({ matches = [], userSkills = '', onStartOver 
                     </div>
                   )}
 
-                  <div className="mb-6">
+                  <div className="mb-4 sm:mb-5">
                     <div className="flex justify-between items-center mb-2 gap-4 flex-wrap">
                       <span
                         className={`font-mono font-bold text-[10px] uppercase tracking-widest ${

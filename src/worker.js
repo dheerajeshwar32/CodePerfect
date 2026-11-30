@@ -11,8 +11,8 @@ self.addEventListener('message', async (event) => {
 
   if (type === 'INIT') {
     try {
-      // In @huggingface/transformers v4+, dtype: 'q8' loads the quantized ONNX weights (~4x smaller/faster)
-      extractor = await pipeline('feature-extraction', 'Xenova/multilingual-e5-small', {
+      // Must match the Xenova/all-MiniLM-L6-v2 embedding space used in api/jobsData.js
+      extractor = await pipeline('feature-extraction', 'Xenova/all-MiniLM-L6-v2', {
         dtype: 'q8',
       });
       self.postMessage({ status: 'READY' });

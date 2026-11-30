@@ -2,7 +2,13 @@ import { useState, useEffect, useRef, useMemo, useCallback, lazy, Suspense } fro
 import { Sun, Moon, Compass, LogOut } from 'lucide-react';
 import Login from './components/Login';
 import KycLogo from './components/KycLogo';
-import { cosineSimilarity, computeOfflineSimilarity, hasSkill, buildProfileFromText } from './matcher.js';
+import {
+  cosineSimilarity,
+  computeOfflineSimilarity,
+  hasSkill,
+  buildProfileFromText,
+  selectTopDiverseMatches,
+} from './matcher.js';
 import { signOut, onAuthStateChanged } from 'firebase/auth';
 import { auth } from './firebase';
 import { jobsData } from '../api/jobsData.js';
@@ -12,6 +18,22 @@ const ProcessingScreen = lazy(() => import('./components/ProcessingScreen'));
 const JobResults = lazy(() => import('./components/JobResults'));
 const Dashboard = lazy(() => import('./components/Dashboard'));
 
+function safeReadStorage(key) {
+  try {
+    return typeof window !== 'undefined' ? window.localStorage.getItem(key) : null;
+  } catch {
+    return null;
+  }
+}
+
+function safeWriteStorage(key, value) {
+  try {
+    if (typeof window !== 'undefined') window.localStorage.setItem(key, value);
+  } catch {
+    // Ignore blocked storage in strict privacy / sandboxed contexts
+  }
+}
+
 // Initialize worker outside to avoid recreation on re-renders (React StrictMode issue)
 const workerInstance = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
 workerInstance.postMessage({ type: 'INIT' });
@@ -20,17 +42,12 @@ function App() {
   const [user, setUser] = useState(null);
   const [isGuest, setIsGuest] = useState(false);
   const [isAuthLoaded, setIsAuthLoaded] = useState(false);
-  const [isDarkMode, setIsDarkMode] = useState(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('kyc_theme');
-      if (saved) return saved === 'dark';
-    }
-    return false; // Default to Light Mode
-  });
+  const [isDarkMode, setIsDarkMode] = useState(() => safeReadStorage('kyc_theme') === 'dark');
 
   const [currentScreen, setCurrentScreen] = useState('input');
   const [dashboardResetKey, setDashboardResetKey] = useState(0);
   const [jobMatches, setJobMatches] = useState([]);
+  const [verifiedSkills, setVerifiedSkills] = useState([]);
   const [engineStatus, setEngineStatus] = useState('loading'); // 'loading' | 'ready' | 'offline'
   const [userSkillsText, setUserSkillsText] = useState('');
   const [vectorizedJobsData] = useState(() => {
@@ -61,12 +78,12 @@ function App() {
       root.classList.add('dark');
       root.classList.remove('light');
       root.style.colorScheme = 'dark';
-      localStorage.setItem('kyc_theme', 'dark');
+      safeWriteStorage('kyc_theme', 'dark');
     } else {
       root.classList.remove('dark');
       root.classList.add('light');
       root.style.colorScheme = 'light';
-      localStorage.setItem('kyc_theme', 'light');
+      safeWriteStorage('kyc_theme', 'light');
     }
   }, [isDarkMode]);
 
@@ -110,16 +127,9 @@ function App() {
 
       rankedJobs.sort((a, b) => b._combinedRank - a._combinedRank);
 
-      const seenTitles = new Set();
-      const distinctJobs = [];
-      for (const job of rankedJobs) {
-        if (!seenTitles.has(job.title)) {
-          seenTitles.add(job.title);
-          const { _combinedRank, ...cleanJob } = job;
-          distinctJobs.push(cleanJob);
-          if (distinctJobs.length >= 9) break;
-        }
-      }
+      const distinctJobs = selectTopDiverseMatches(rankedJobs, 9).map(
+        ({ _combinedRank, ...cleanJob }) => cleanJob
+      );
 
       setJobMatches(distinctJobs);
       setCurrentScreen('results');
@@ -156,24 +166,30 @@ function App() {
 
     const worker = aiWorker.current;
     worker.addEventListener('message', handleMessage);
-    return () => worker.removeEventListener('message', handleMessage);
+
+    const warmUpFallback = setTimeout(() => {
+      setEngineStatus((prev) => (prev === 'loading' ? 'offline' : prev));
+    }, 8000);
+
+    return () => {
+      worker.removeEventListener('message', handleMessage);
+      clearTimeout(warmUpFallback);
+    };
   }, [computeAndShowMatches]);
 
   const isEngineReady = engineStatus !== 'loading';
 
   const handleStartMatching = (userSkills, profileData = null) => {
-    if (!isEngineReady) return;
-
     const resolvedProfile = profileData || buildProfileFromText(userSkills, catalogSkills);
     pendingSkillsRef.current = userSkills;
     setUserSkillsText(userSkills);
     setUserProfile(resolvedProfile);
     setCurrentScreen('processing');
 
-    if (engineStatus === 'offline') {
+    if (engineStatus !== 'ready') {
       setTimeout(() => {
         computeAndShowMatches(null, userSkills);
-      }, 450);
+      }, 320);
     } else {
       aiWorker.current.postMessage({
         type: 'EMBED',
@@ -182,8 +198,14 @@ function App() {
     }
   };
 
+  const handleSkillVerified = useCallback((skill) => {
+    if (!skill) return;
+    setVerifiedSkills((prev) => (prev.includes(skill) ? prev : [...prev, skill]));
+  }, []);
+
   const resetSessionState = () => {
     setJobMatches([]);
+    setVerifiedSkills([]);
     setUserSkillsText('');
     setUserProfile(null);
     setCurrentScreen('input');
@@ -459,6 +481,8 @@ function App() {
                 user={user}
                 userProfile={userProfile}
                 jobMatches={jobMatches}
+                verifiedSkills={verifiedSkills}
+                onSkillVerified={handleSkillVerified}
                 isDarkMode={isDarkMode}
                 onBack={() => setCurrentScreen(jobMatches.length > 0 ? 'results' : 'input')}
               />
