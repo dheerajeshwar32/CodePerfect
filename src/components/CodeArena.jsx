@@ -78,7 +78,7 @@ function solveChallenge() {
 
       {/* Scrollable Editor Area */}
       <div className="flex-grow flex relative bg-[#FAF7F5] dark:bg-[#1E1228] overflow-auto custom-scrollbar">
-        <div className="w-11 sm:w-12 shrink-0 border-r border-[#E8DCE3] dark:border-[#4E3266] bg-[#F5EFF2] dark:bg-[#261734] flex flex-col items-center py-4 text-xs text-[#8E7089] dark:text-[#B291AA] select-none font-mono leading-relaxed">
+        <div className="w-11 sm:w-12 shrink-0 border-r border-[#E8DCE3] dark:border-[#4E3266] bg-[#F5EFF2] dark:bg-[#261734] flex flex-col items-center py-4 text-xs text-[#7A5E75] dark:text-[#B291AA] select-none font-mono leading-relaxed">
           {Array.from({ length: lineCount }, (_, i) => (
             <div key={i}>{i + 1}</div>
           ))}
@@ -86,7 +86,7 @@ function solveChallenge() {
         <textarea
           aria-label="Code verification editor"
           rows={lineCount}
-          className="flex-grow bg-transparent text-[#2B1729] dark:text-[#FDF8FA] p-4 font-mono text-base md:text-sm focus:outline-none resize-none leading-relaxed min-h-full"
+          className="flex-grow bg-transparent text-[#2B1729] dark:text-[#FDF8FA] p-4 font-mono text-base md:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#BE123C]/45 dark:focus-visible:ring-[#FB7185]/45 resize-none leading-relaxed min-h-full"
           value={code}
           onChange={(e) => setCode(e.target.value)}
           spellCheck="false"

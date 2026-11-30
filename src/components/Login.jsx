@@ -60,7 +60,7 @@ export default function Login({ onSignIn, onGuest }) {
       <div className="pointer-events-none absolute inset-0 kyc-grid-bg" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden" aria-hidden="true">
         <div className="w-[340px] h-[340px] sm:w-[520px] sm:h-[520px] rounded-full border border-[#BE123C]/[0.14] dark:border-[#FDA4AF]/[0.18] bg-[radial-gradient(circle,rgba(251,113,133,0.085)_0%,transparent_70%)] dark:bg-[radial-gradient(circle,rgba(251,113,133,0.14)_0%,transparent_70%)] relative flex items-center justify-center kyc-orbit-slow">
-          <span className="absolute top-[14%] right-[14%] w-2 h-2 rounded-full bg-[#00F0FF] shadow-[0_0_12px_#00F0FF]" />
+          <span className="absolute top-[14%] right-[14%] w-2 h-2 rounded-full bg-[#06B6D4] dark:bg-[#00F0FF] shadow-[0_0_12px_#06B6D4] dark:shadow-[0_0_12px_#00F0FF]" />
           <span className="absolute bottom-[14%] left-[14%] w-2 h-2 rounded-full bg-[#FF9B00] shadow-[0_0_10px_#FF9B00]" />
         </div>
         <div className="absolute w-[540px] h-[540px] sm:w-[780px] sm:h-[780px] rounded-full border border-dashed border-[#2B1729]/[0.09] dark:border-[#FDA4AF]/[0.12] kyc-orbit-reverse">

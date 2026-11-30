@@ -41,6 +41,7 @@ export default function Dashboard({ userProfile, jobMatches = [], onBack, user, 
   const topJob = hasMatches ? jobMatches[0] : null;
   const topMatchPct = useMemo(() => {
     if (!topJob) return 92;
+    if (typeof topJob.matchScore === 'number') return topJob.matchScore;
     const raw = Math.round((topJob.score || 0.86) * 100);
     return Math.max(75, Math.min(99, raw));
   }, [topJob]);
@@ -176,6 +177,8 @@ export default function Dashboard({ userProfile, jobMatches = [], onBack, user, 
         <VoiceInterview
           open={showVoiceInterview}
           jobTitle={topJob?.title || 'Senior Software Engineer'}
+          jobSkills={topJob?.skills || []}
+          userSkills={profile.skills || []}
           onClose={() => setShowVoiceInterview(false)}
         />
       </Suspense>
@@ -395,7 +398,7 @@ export default function Dashboard({ userProfile, jobMatches = [], onBack, user, 
 
           <div className="w-full md:w-[340px] h-[280px] relative z-10">
             <ResponsiveContainer width="100%" height="100%">
-              <RadarChart cx="50%" cy="50%" outerRadius="70%" data={skillData}>
+              <RadarChart cx="50%" cy="50%" outerRadius="62%" data={skillData}>
                 <PolarGrid stroke={isDarkMode ? 'rgba(253,164,175,0.22)' : 'rgba(190,18,60,0.18)'} />
                 <PolarAngleAxis
                   dataKey="subject"

@@ -227,7 +227,7 @@ export default function JobResults({ matches = [], userSkills = '', onStartOver 
                 id="jobLanguageSelect"
                 value={language}
                 onChange={handleLanguageChange}
-                className="appearance-none w-full bg-[#FFFDFB] dark:bg-[#311E42] border border-[#E8DCE3] dark:border-[#4E3266] text-[#2B1729] dark:text-[#FDF8FA] py-3 pl-5 pr-10 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#BE123C]/40 font-semibold text-base md:text-sm cursor-pointer shadow-xs"
+                className="appearance-none w-full bg-[#FFFDFB] dark:bg-[#311E42] border border-[#E8DCE3] dark:border-[#4E3266] text-[#2B1729] dark:text-[#FDF8FA] py-3 pl-5 pr-10 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#BE123C]/40 dark:focus:ring-[#FB7185]/45 font-semibold text-base md:text-sm cursor-pointer shadow-xs"
               >
                 <option value="English" className="bg-[#FFFDFB] dark:bg-[#311E42] text-[#2B1729] dark:text-[#FDF8FA]">
                   English

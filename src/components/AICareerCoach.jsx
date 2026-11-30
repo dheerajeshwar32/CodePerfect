@@ -31,7 +31,10 @@ export default function AICareerCoach({
     if (Array.isArray(jobMatches)) {
       jobMatches.forEach((job) => {
         if (job.company && !enterpriseMap.has(job.company)) {
-          const pct = Math.max(76, Math.min(98, Math.round((job.score || 0.82) * 100)));
+          const pct =
+            typeof job.matchScore === 'number'
+              ? job.matchScore
+              : Math.max(76, Math.min(98, Math.round((job.score || 0.82) * 100)));
           enterpriseMap.set(job.company, pct);
         }
       });

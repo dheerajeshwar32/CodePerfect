@@ -97,9 +97,15 @@ function App() {
         const jobSkills = Array.isArray(job.skills) ? job.skills : [];
         const matchedCount = jobSkills.filter((s) => hasSkill(s, skillsText)).length;
         const skillPct = jobSkills.length > 0 ? matchedCount / jobSkills.length : 0;
+        const matchPercentage = jobSkills.length > 0 ? Math.round(skillPct * 100) : 0;
+        const semanticPct = Math.max(0, Math.min(100, (semanticScore || 0) * 100));
         const combinedRank = Math.max(0, semanticScore) * 0.4 + skillPct * 0.6;
+        const finalMatchScore = Math.max(
+          0,
+          Math.min(100, Math.round(semanticPct * 0.4 + matchPercentage * 0.6))
+        );
 
-        return { ...job, score: semanticScore, _combinedRank: combinedRank };
+        return { ...job, score: semanticScore, matchScore: finalMatchScore, _combinedRank: combinedRank };
       });
 
       rankedJobs.sort((a, b) => b._combinedRank - a._combinedRank);
@@ -334,14 +340,14 @@ function App() {
           <button
             type="button"
             onClick={() => setIsDarkMode(!isDarkMode)}
-            className="relative w-12 h-6.5 rounded-full bg-[#EFE7EC] dark:bg-[#2A1938] border border-[#D8C7D2] dark:border-[#6B4680] p-0.5 flex items-center cursor-pointer transition-colors focus:outline-none shrink-0"
+            className="relative w-12 h-6.5 rounded-full bg-[#EFE7EC] dark:bg-[#2A1938] border border-[#D8C7D2] dark:border-[#6B4680] p-0.5 flex items-center cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#BE123C] dark:focus-visible:ring-[#FB7185] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FBF9F6] dark:focus-visible:ring-offset-[#1E1228] shrink-0"
             aria-label="Toggle color theme"
             aria-pressed={isDarkMode}
             title={isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
           >
             <span
               className={`w-5.5 h-5.5 rounded-full shadow-sm flex items-center justify-center transform transition-transform duration-300 ${
-                isDarkMode ? 'translate-x-0 bg-[#FDF8FA]' : 'translate-x-5.5 bg-[#2B1729]'
+                isDarkMode ? 'translate-x-0 bg-[#FDF8FA]' : 'translate-x-5 bg-[#2B1729]'
               }`}
               style={{ transitionTimingFunction: 'var(--spring-easing)' }}
             >
