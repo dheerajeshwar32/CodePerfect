@@ -14,7 +14,7 @@ export const KycLogo = ({ className = "h-8 w-auto", idPrefix = "kyc" }) => {
         <linearGradient id={gradientId} x1="25" y1="10" x2="137" y2="40" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#FF2A54" />
           <stop offset="33%" stopColor="#FF9B00" />
-          <stop offset="66%" stopColor="#00F0FF" />
+          <stop offset="66%" stopColor="#0891B2" style={{ stopColor: 'var(--kyc-logo-cyan, #0891B2)' }} />
           <stop offset="100%" stopColor="#A800FF" />
         </linearGradient>
       </defs>

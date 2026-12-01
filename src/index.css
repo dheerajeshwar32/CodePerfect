@@ -33,6 +33,7 @@
   --color-accent: #BE123C;
   --color-accent-light: #BE123C;
   --color-accent-dark: #FB7185;
+  --kyc-logo-cyan: #0891B2;
 
   /* LIGHT MODE (DEFAULT) - Warm Champagne Ivory & Velvet Aubergine */
   --theme-canvas-bg: #FBF9F6;
@@ -104,6 +105,7 @@ html.dark, :root.dark {
     radial-gradient(55% 45% at 50% 95%, rgba(168, 85, 247, 0.14), transparent 70%);
 
   accent-color: var(--color-accent-dark);
+  --kyc-logo-cyan: #00F0FF;
 }
 
 html, body, #root {
