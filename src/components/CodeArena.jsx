@@ -19,7 +19,7 @@ function CodeArenaContent({ jobTitle, skillsToProve, userName, onClose, onComple
   );
 
   const [code, setCode] = useState(
-    () => `// CodePerfect Sandbox • ${userName}\n// Target Skill: ${skillsToProve || jobTitle}\n\n${challenge.starterCode}\n`
+    () => `// KYC Arena Sandbox • ${userName}\n// Target Skill: ${skillsToProve || jobTitle}\n\n${challenge.starterCode}\n`
   );
   const [isVerifying, setIsVerifying] = useState(false);
   const [runReport, setRunReport] = useState(null); // { passed, error, results }
@@ -38,7 +38,7 @@ function CodeArenaContent({ jobTitle, skillsToProve, userName, onClose, onComple
   const handleReset = () => {
     if (isVerifying || runReport?.passed) return;
     setCode(
-      `// CodePerfect Sandbox • ${userName}\n// Target Skill: ${skillsToProve || jobTitle}\n\n${challenge.starterCode}\n`
+      `// KYC Arena Sandbox • ${userName}\n// Target Skill: ${skillsToProve || jobTitle}\n\n${challenge.starterCode}\n`
     );
     setRunReport(null);
   };

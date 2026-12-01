@@ -1,9 +1,9 @@
-# CodePerfect
+# KYC (Know Your Career)
 
 > AI Career Compass & Private Skill Matcher
 
 ## Overview
-CodePerfect (KYC) is a privacy-first career intelligence platform. All AI processing runs 100% locally in your browser using Transformers.js — no data ever leaves the device.
+KYC (Know Your Career) is a privacy-first career intelligence platform. Core AI matching runs 100% locally in your browser using Transformers.js.
 
 ## Features
 - **On-Device Skill Matching**: Upload your resume (PDF) or connect GitHub to extract skills, then match against engineering roles using cosine similarity on local WASM embeddings.
