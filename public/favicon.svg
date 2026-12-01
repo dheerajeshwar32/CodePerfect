@@ -1,20 +1,24 @@
 <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" fill="none">
-    <rect width="160" height="160" rx="36" fill="#281736" />
-    <rect x="4" y="4" width="152" height="152" rx="32" stroke="#FB7185" stroke-opacity="0.3" stroke-width="2" />
-    <g transform="translate(0, 55)">
-        <!-- K -->
-        <path d="M25 10 V40 M50 10 L31 25 L50 40" stroke="url(#kyc-prism-icon)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
-        <!-- Y -->
-        <path d="M70 10 L85 25 L100 10 M85 25 V40" stroke="url(#kyc-prism-icon)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
-        <!-- C -->
-        <path d="M137 14 A 15 15 0 1 0 137 36" stroke="url(#kyc-prism-icon)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
-    </g>
     <defs>
+        <linearGradient id="kyc-tile-bg" x1="0" y1="0" x2="160" y2="160" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFDFB" />
+            <stop offset="100%" stop-color="#FFF0F4" />
+        </linearGradient>
         <linearGradient id="kyc-prism-icon" x1="25" y1="10" x2="137" y2="40" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#FF2A54" />
-            <stop offset="33%" stop-color="#FF9B00" />
-            <stop offset="66%" stop-color="#00F0FF" />
-            <stop offset="100%" stop-color="#A800FF" />
+            <stop offset="0%" stop-color="#BE123C" />
+            <stop offset="34%" stop-color="#D97706" />
+            <stop offset="68%" stop-color="#0891B2" />
+            <stop offset="100%" stop-color="#7E22CE" />
         </linearGradient>
     </defs>
+    <rect width="160" height="160" rx="38" fill="url(#kyc-tile-bg)" />
+    <rect x="4" y="4" width="152" height="152" rx="34" stroke="#BE123C" stroke-opacity="0.32" stroke-width="4" />
+    <g transform="translate(-15.5, 50.5) scale(1.18)">
+        <!-- K -->
+        <path d="M25 10 V40 M50 10 L31 25 L50 40" stroke="url(#kyc-prism-icon)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+        <!-- Y -->
+        <path d="M70 10 L85 25 L100 10 M85 25 V40" stroke="url(#kyc-prism-icon)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+        <!-- C -->
+        <path d="M137 14 A 15 15 0 1 0 137 36" stroke="url(#kyc-prism-icon)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
 </svg>
